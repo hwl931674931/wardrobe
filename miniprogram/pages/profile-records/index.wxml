@@ -1,0 +1,56 @@
+<view class="page-shell record-page">
+  <view class="topbar profile-subpage-topbar">
+    <view>
+      <view class="topbar-subtitle"></view>
+      <view class="topbar-title"></view>
+    </view>
+  </view>
+
+  <view class="section profile-subpage-header">
+    <view class="profile-subpage-copy">
+      <view class="topbar-subtitle">今日穿搭里沉淀下来的每一次确认</view>
+      <view class="topbar-title">穿搭记录</view>
+    </view>
+  </view>
+
+  <block wx:if="{{records.length}}">
+    <view
+      wx:for="{{records}}"
+      wx:key="id"
+      class="section soft-card record-card"
+      data-scene="{{item.sceneId}}"
+      data-look="{{item.lookName}}"
+      bindtap="onRecordTap"
+    >
+      <view class="record-head">
+        <view>
+          <view class="record-title">{{item.lookName}}</view>
+          <view class="meta-text">{{item.dateText}} {{item.timeText}}</view>
+        </view>
+        <view class="record-head-actions">
+          <view wx:if="{{item.isAiRecommended}}" class="record-badge record-badge-light">AI推荐</view>
+          <view wx:if="{{item.canDelete}}" class="record-delete" data-id="{{item.id}}" catchtap="onDeleteTap">
+            <image class="record-delete-icon" mode="aspectFit" src="{{deleteIcon}}"></image>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{item.reason}}" class="record-reason">{{item.reason}}</view>
+
+      <view wx:if="{{item.previewItems.length}}" class="record-gallery">
+        <view wx:for="{{item.previewItems}}" wx:key="id" class="record-gallery-item">
+          <image class="record-gallery-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view class="record-gallery-title">{{item.title}}</view>
+        </view>
+        <view wx:if="{{item.extraCount > 0}}" class="record-gallery-more">+{{item.extraCount}}</view>
+      </view>
+
+      <view class="record-action">回到今日穿搭</view>
+    </view>
+  </block>
+
+  <view wx:else class="section soft-card empty-card">
+    <view class="empty-title">还没有收录记录</view>
+    <view class="meta-text">在今日穿搭里点下“收下”后，这里会自动沉淀你的搭配决定。</view>
+  </view>
+</view>

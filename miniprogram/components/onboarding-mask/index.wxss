@@ -1,0 +1,72 @@
+.onboarding-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 40rpx 32rpx;
+  background: rgba(34, 25, 24, 0.6);
+  box-sizing: border-box;
+}
+
+.onboarding-tip {
+  width: 100%;
+  max-width: 660rpx;
+  padding: 40rpx 36rpx 32rpx;
+  border-radius: 32rpx;
+  background: #fff8f5;
+  box-shadow: 0 24rpx 56rpx rgba(0, 0, 0, 0.28);
+}
+
+.onboarding-step {
+  display: inline-flex;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: #ead5d7;
+  color: #5e4649;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.onboarding-title {
+  margin-top: 20rpx;
+  color: #332927;
+  font-size: 34rpx;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.onboarding-text {
+  margin-top: 14rpx;
+  color: #625551;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+.onboarding-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28rpx;
+  margin-top: 32rpx;
+}
+
+.onboarding-skip {
+  padding: 16rpx 20rpx;
+  color: #8f827b;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.onboarding-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 48rpx;
+  border-radius: 999rpx;
+  background: #74575b;
+  color: #fff;
+  font-size: 28rpx;
+  font-weight: 700;
+}

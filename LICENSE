@@ -1,0 +1,52 @@
+# Non-Commercial Open Source License / 开源非商业许可协议
+
+Copyright (c) 2026 Wardrobe Project Authors. All rights reserved.
+
+## English Terms
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to use, copy,
+modify, merge, publish, and distribute the Software strictly for **personal,
+educational, academic research, or other non-commercial purposes**, subject to
+the following conditions:
+
+1. **No Commercial Use**: You may NOT use, reproduce, distribute, host, deploy,
+   sublicense, or operate the Software (in whole or in part) for any commercial
+   purpose or monetary compensation without prior written authorization from the
+   copyright holder. Prohibited commercial activities include, without
+   limitation:
+   - Selling the source code, compiled artifacts, or deployment packages;
+   - Operating a commercial WeChat Mini Program, SaaS service, paid membership,
+     advertising-monetized product, or client delivery project based on the
+     Software;
+   - Providing paid installation, customization, or hosting services for third
+     parties using the Software.
+2. **Attribution**: The above copyright notice and this license notice must be
+   retained in all copies or substantial portions of the Software.
+3. **Derivative Works**: Any modified or derivative version distributed publicly
+   must remain under these same non-commercial restrictions and clearly indicate
+   changes made.
+4. **No Warranty**: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN
+   NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM,
+   DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+For commercial licensing inquiries, please contact the repository owner via
+GitHub Issues or the contact information listed in the repository.
+
+---
+
+## 中文条款（便于理解，与英文条款具有同等约束力）
+
+本软件及配套文档（以下简称“本软件”）免费开放源代码，允许个人出于**个人使用、学习交流、学术研究及其他非商业目的**进行使用、复制、修改与分享，但必须同时遵守以下条件：
+
+1. **禁止商业用途**：未经版权方事先书面授权，任何人或组织不得将本软件（全部或部分）用于任何商业用途或直接/间接营利行为，包括但不限于：
+   - 售卖本项目的源码、安装包或二次封装版本；
+   - 基于本项目运营含商业变现（付费会员、广告分成、带货引流等）的小程序或线上服务；
+   - 将本项目用于商业外包交付、收费代部署或面向第三方的商业 SaaS 服务。
+2. **保留署名**：在所有副本或重要组成部分中，均须完整保留上述版权声明与本许可协议。
+3. **衍生作品**：基于本项目修改并公开发布的衍生版本，须继续遵守相同的非商业限制并标明修改内容。
+4. **免责声明**：本软件按“原样（AS IS）”提供，不附带任何明示或暗示的担保；作者不对使用本软件产生的任何直接或间接损失承担责任。
+
+如需商业授权，请通过 GitHub Issue 或仓库公开联系方式联系作者。

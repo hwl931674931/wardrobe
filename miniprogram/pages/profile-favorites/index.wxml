@@ -1,0 +1,93 @@
+<view class="page-shell favorite-page">
+  <view class="topbar profile-subpage-topbar">
+    <view>
+      <view class="topbar-subtitle"></view>
+      <view class="topbar-title"></view>
+    </view>
+  </view>
+
+  <view class="section profile-subpage-header">
+    <view class="profile-subpage-copy">
+      <view class="topbar-subtitle">衣橱里的偏爱，会在这里安静留存</view>
+      <view class="topbar-title">我的收藏</view>
+    </view>
+  </view>
+
+  <block wx:if="{{items.length}}">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="section soft-card favorite-card"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <image class="favorite-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+      <view class="favorite-copy">
+        <view class="favorite-head">
+          <view class="favorite-title">{{item.title}}</view>
+          <view class="favorite-kind">{{item.displaySubCategory}}</view>
+        </view>
+        <view class="meta-text">{{item.categoryLabel}} · {{item.brand}}</view>
+        <view class="favorite-tags">
+          <view wx:if="{{item.seasonText}}" class="favorite-tag">{{item.seasonText}}</view>
+          <view wx:if="{{item.occasionText}}" class="favorite-tag">{{item.occasionText}}</view>
+        </view>
+      </view>
+      <view class="favorite-action" data-id="{{item.id}}" catchtap="onToggleFavorite">已藏</view>
+    </view>
+  </block>
+
+  <view wx:else class="section soft-card empty-card">
+    <view class="empty-title">还没有收藏单品</view>
+    <view class="meta-text">在衣橱页点亮“收藏”，这里会自动同步你的偏爱。</view>
+  </view>
+
+  <view wx:if="{{showDetailSheet && detailItem}}" class="sheet-mask" bindtap="onDetailMaskTap">
+    <view class="sheet-panel detail-panel" catchtap="onDetailPanelTap">
+      <view class="sheet-title">{{detailItem.title}}</view>
+      <view class="detail-kind">{{detailItem.displaySubCategory}}</view>
+
+      <view class="detail-image-wrap" bindtap="onPreviewImageTap">
+        <image class="detail-image" mode="aspectFill" webp="{{true}}" src="{{detailItem.image}}"></image>
+      </view>
+
+      <view class="detail-group">
+        <view class="detail-row">
+          <view class="detail-label">类目</view>
+          <view class="detail-value">{{detailItem.categoryLabel}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">品牌</view>
+          <view class="detail-value">{{detailItem.brand}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">适宜季节</view>
+          <view class="detail-value">{{detailItem.seasonText || '未填写'}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">适用场景</view>
+          <view class="detail-value">{{detailItem.occasionText || '未填写'}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">颜色</view>
+          <view class="detail-value">{{detailItem.colorText || '未填写'}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">购买价格</view>
+          <view class="detail-value">{{detailItem.priceText}}</view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-label">穿着次数</view>
+          <view class="detail-value">{{detailItem.wearCountText}}</view>
+        </view>
+      </view>
+
+      <view class="sheet-actions">
+        <button class="secondary-btn sheet-action" data-id="{{detailItem.id}}" bindtap="onToggleFavorite">
+          取消收藏
+        </button>
+        <button class="primary-btn sheet-action" bindtap="onDetailMaskTap">关闭</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,8 @@
+{
+  "name": "wardrobe-repo-tools",
+  "private": true,
+  "scripts": {
+    "smoke:check": "node tools/smoke-check.js",
+    "lint": "node tools/smoke-check.js"
+  }
+}

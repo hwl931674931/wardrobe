@@ -1,0 +1,10 @@
+{
+  "name": "aiGateway",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "@cwasm/webp": "0.1.5",
+    "pngjs": "7.0.0",
+    "wx-server-sdk": "latest"
+  }
+}

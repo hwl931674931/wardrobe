@@ -1,0 +1,65 @@
+.travel-card {
+  padding: 26rpx 24rpx;
+}
+
+.travel-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.travel-card-title {
+  color: #3d2f2d;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.travel-card-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #efe2dc;
+  color: #6c5457;
+  font-size: 20rpx;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.travel-card-meta {
+  margin-top: 12rpx;
+  color: #8d817b;
+  font-size: 24rpx;
+}
+
+.travel-card-weather {
+  margin-top: 10rpx;
+  color: #5c4b49;
+  font-size: 24rpx;
+}
+
+.travel-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+
+.travel-card-action {
+  color: #74575b;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.empty-card {
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+
+.empty-title {
+  color: #4e403d;
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}

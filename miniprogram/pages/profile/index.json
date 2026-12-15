@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "onboarding-mask": "/components/onboarding-mask/index"
+  }
+}
