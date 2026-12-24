@@ -1,0 +1,119 @@
+.record-card {
+  padding: 24rpx;
+}
+
+.record-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.record-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-shrink: 0;
+}
+
+.record-title {
+  color: #3d2f2d;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.record-delete {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 999rpx;
+  background: rgba(182, 84, 84, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-badge {
+  padding: 8rpx 16rpx;
+  border-radius: 999rpx;
+  background: #efe2dc;
+  color: #694f53;
+  font-size: 20rpx;
+  line-height: 1.2;
+}
+
+.record-badge-light {
+  background: #f5eeea;
+  color: #8b7a74;
+}
+
+.record-delete-icon {
+  width: 28rpx;
+  height: 28rpx;
+  display: block;
+}
+
+.record-reason {
+  margin-top: 16rpx;
+  color: #5b4b49;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.record-gallery {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-top: 22rpx;
+}
+
+.record-gallery-item {
+  width: 160rpx;
+}
+
+.record-gallery-image {
+  width: 160rpx;
+  height: 180rpx;
+  border-radius: 24rpx;
+  background: #efe2dc;
+}
+
+.record-gallery-title {
+  margin-top: 8rpx;
+  color: #6d5d59;
+  font-size: 20rpx;
+  line-height: 1.5;
+}
+
+.record-gallery-more {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 999rpx;
+  background: #f0e5df;
+  color: #6f5b57;
+  font-size: 24rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.record-action {
+  margin-top: 22rpx;
+  color: #74575b;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.empty-card {
+  padding: 48rpx 32rpx;
+  text-align: center;
+}
+
+.empty-title {
+  color: #4e403d;
+  font-size: 30rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}

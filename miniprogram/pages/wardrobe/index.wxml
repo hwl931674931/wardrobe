@@ -1,0 +1,332 @@
+<view class="page-shell wardrobe-page">
+  <view class="wardrobe-greeting-band">
+    <view class="wardrobe-greeting-chip">我的衣橱</view>
+    <view class="wardrobe-greeting-line">
+      <text class="wardrobe-greeting-title">打理你的衣物单品</text>
+    </view>
+    <view class="wardrobe-greeting-copy">随时查看衣物穿着频率，解锁专属搭配灵感</view>
+  </view>
+
+  <view class="section soft-card wardrobe-spotlight">
+    <view class="spotlight-copy">
+      <view class="spotlight-title-placeholder"></view>
+      <view class="spotlight-text">{{spotlightText}}</view>
+      <view class="spotlight-link" bindtap="onAnalyzeTap">查看搭配分析</view>
+    </view>
+    <image class="spotlight-image" mode="aspectFill" webp="{{true}}" src="{{spotlightImage}}"></image>
+  </view>
+
+  <view class="section">
+    <scroll-view scroll-x class="category-scroll" show-scrollbar="{{false}}">
+      <view class="pill-row">
+        <view
+          wx:for="{{categories}}"
+          wx:key="id"
+          class="wardrobe-chip {{currentCategory === item.id ? 'wardrobe-chip-active' : ''}}"
+          data-category="{{item.id}}"
+          bindtap="onCategoryTap"
+        >
+          <text>{{item.label}}</text>
+          <text class="wardrobe-chip-count">{{item.count}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="section wardrobe-toolbar">
+    <view class="wardrobe-search-box">
+      <input
+        class="wardrobe-search-input"
+        type="text"
+        value="{{searchKeyword}}"
+        placeholder="搜索名称、品牌、颜色、材质"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <view wx:if="{{searchKeyword}}" class="wardrobe-search-clear" bindtap="onClearSearch">✕</view>
+    </view>
+    <view class="wardrobe-sort-btn" bindtap="onSortTap">{{sortLabel}} ▾</view>
+  </view>
+
+  <view class="section">
+    <scroll-view scroll-x class="tags-scroll" show-scrollbar="{{false}}">
+      <view class="tags-toolbar">
+        <view class="tags-row">
+          <view
+            wx:for="{{statusTags}}"
+            wx:key="id"
+            class="tag {{item.active ? 'tag-active' : 'tag-muted'}}"
+            data-tag="{{item.id}}"
+            bindtap="onTagTap"
+          >
+            {{item.label}}
+            <text class="tag-count">{{item.count}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{uploadJobs.length}}" class="section wardrobe-upload-jobs">
+    <view wx:for="{{uploadJobs}}" wx:key="id" class="wardrobe-upload-job">
+      <text class="wardrobe-upload-job-status">{{item.status === 'failed' ? item.message : (item.status === 'uploading' ? '上传中...' : '排队中...')}}</text>
+      <button wx:if="{{item.status === 'failed'}}" size="mini" data-id="{{item.id}}" catchtap="onRetryWardrobeUpload">重试</button>
+      <button wx:if="{{item.status === 'failed'}}" size="mini" data-id="{{item.id}}" catchtap="onDismissWardrobeUpload">移除</button>
+    </view>
+  </view>
+
+  <view class="section wardrobe-grid">
+    <block wx:if="{{isLoggedIn}}">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="wardrobe-card"
+        data-id="{{item.id}}"
+        bindtap="onItemTap"
+      >
+        <view class="wardrobe-image-wrap">
+          <view class="wardrobe-image-base"></view>
+          <image class="wardrobe-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.displayImage}}"></image>
+          <view wx:if="{{item.isProcessing}}" class="wardrobe-processing-mask">
+            <view class="wardrobe-processing-title">{{item.processingTitle}}</view>
+            <view class="wardrobe-processing-text">{{item.processingText}}</view>
+          </view>
+          <view wx:if="{{item.isFailed}}" class="wardrobe-failure-mask">
+            <view class="wardrobe-failure-title">{{item.failureTitle}}</view>
+            <view class="wardrobe-failure-text">{{item.failureText}}</view>
+          </view>
+          <view wx:if="{{item.isSold}}" class="wardrobe-sold-mask">
+            <view class="wardrobe-sold-stamp">已售出</view>
+          </view>
+          <view class="wardrobe-delete" data-id="{{item.id}}" catchtap="onQuickDelete">
+            <image
+              class="wardrobe-delete-icon"
+              mode="aspectFit"
+              src="/images/icons/card_delete.svg"
+            ></image>
+          </view>
+          <view
+            class="wardrobe-favorite {{favoriteMap[item.id] ? 'wardrobe-favorite-active' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onToggleFavorite"
+          >
+            {{favoriteMap[item.id] ? '已藏' : '收藏'}}
+          </view>
+          <view
+            wx:if="{{item.canRetryRecognition}}"
+            class="wardrobe-refresh"
+            data-id="{{item.id}}"
+            data-version="{{item.aiTaskVersion}}"
+            data-source="{{item.sourceImage}}"
+            data-updated="{{item._aiCloudUpdatedAt}}"
+            catchtap="onRetryRecognizeTap"
+          >
+            {{item.recognitionActionText}}
+          </view>
+        </view>
+        <view class="wardrobe-kind">{{item.displaySubCategory}}</view>
+        <view class="wardrobe-title">{{item.title}}</view>
+        <view class="wardrobe-badge">{{item.badge}}</view>
+      </view>
+    </block>
+    <block wx:else>
+      <view wx:for="{{items}}" wx:key="id" class="wardrobe-card">
+        <view class="wardrobe-image-wrap">
+          <view class="wardrobe-image-base"></view>
+          <image class="wardrobe-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.displayImage}}"></image>
+          <view wx:if="{{item.isProcessing}}" class="wardrobe-processing-mask">
+            <view class="wardrobe-processing-title">{{item.processingTitle}}</view>
+            <view class="wardrobe-processing-text">{{item.processingText}}</view>
+          </view>
+          <view wx:if="{{item.isFailed}}" class="wardrobe-failure-mask">
+            <view class="wardrobe-failure-title">{{item.failureTitle}}</view>
+            <view class="wardrobe-failure-text">{{item.failureText}}</view>
+          </view>
+          <view wx:if="{{item.isSold}}" class="wardrobe-sold-mask">
+            <view class="wardrobe-sold-stamp">已售出</view>
+          </view>
+        </view>
+        <view class="wardrobe-kind">{{item.displaySubCategory}}</view>
+        <view class="wardrobe-title">{{item.title}}</view>
+        <view class="wardrobe-badge">{{item.badge}}</view>
+      </view>
+    </block>
+    <view wx:if="{{!items.length}}" class="wardrobe-empty">{{emptyText}}</view>
+  </view>
+
+  <view wx:if="{{isLoggedIn}}" class="floating-fab" bindtap="onImportTap">录入
+    <image
+      class="floating-fab-icon"
+      mode="aspectFit"
+      src="/images/icons/wardrobe-import.svg"
+    ></image>
+  </view>
+
+  <view wx:if="{{showEditorSheet}}" class="sheet-mask" bindtap="onEditorCancel">
+    <view class="sheet-panel editor-panel" catchtap="onPanelTap">
+      <view class="sheet-title">编辑衣物信息</view>
+
+      <view class="editor-image-wrap" bindtap="onPreviewEditorImage">
+        <image class="editor-image" mode="aspectFill" webp="{{true}}" src="{{editForm.displayImage || spotlightImage}}"></image>
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">单品名称</view>
+        <input
+          class="editor-input"
+          value="{{editForm.title}}"
+          data-field="title"
+          placeholder="请输入单品名称"
+          bindinput="onEditorInput"
+        />
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">所属类目</view>
+        <view class="editor-category-row">
+          <view
+            wx:for="{{editorCategories}}"
+            wx:key="id"
+            class="editor-category {{editForm.category === item.id ? 'editor-category-active' : ''}}"
+            data-category="{{item.id}}"
+            bindtap="onEditorCategoryTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">适宜气温</view>
+        <view class="editor-static {{editForm.temperatureText ? '' : 'editor-static-placeholder'}}">
+          {{editForm.temperatureText || 'AI 识别后自动生成'}}
+        </view>
+      </view>
+
+      <view class="editor-field editor-field-grid">
+        <view class="editor-field-half">
+          <view class="editor-label">品牌名称</view>
+          <input
+            class="editor-input"
+            value="{{editForm.brand}}"
+            data-field="brand"
+            placeholder="请输入品牌名称"
+            bindinput="onEditorInput"
+          />
+        </view>
+        <view class="editor-field-half">
+          <view class="editor-label">购买价格</view>
+          <input
+            class="editor-input"
+            type="digit"
+            value="{{editForm.purchasePrice}}"
+            data-field="purchasePrice"
+            placeholder="元"
+            bindinput="onEditorInput"
+          />
+        </view>
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">适宜季节</view>
+        <input
+          class="editor-input"
+          value="{{editForm.seasonText}}"
+          data-field="seasonText"
+          placeholder="如：春、夏、秋、冬"
+          bindinput="onEditorInput"
+        />
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">穿着统计</view>
+        <view class="editor-static">
+          已穿 {{editForm.wearCount || 0}} 次
+        </view>
+      </view>
+
+      <view class="editor-switch-row">
+        <view class="editor-switch-label">标记为久未宠幸</view>
+        <switch
+          checked="{{editForm.isIdle}}"
+          color="#74575b"
+          data-field="isIdle"
+          bindchange="onEditorSwitchChange"
+        />
+      </view>
+
+      <view class="sheet-actions editor-actions">
+        <button
+          wx:if="{{editForm.id}}"
+          class="secondary-btn sheet-action sheet-action-delete"
+          disabled="{{editorSubmitting}}"
+          bindtap="onEditorSecondaryAction"
+        >
+          删除
+        </button>
+        <button class="primary-btn sheet-action" loading="{{editorSubmitting}}" bindtap="onEditorConfirm">
+          保存
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showDiagnosisSheet}}" class="sheet-mask" bindtap="onCloseDiagnosisSheet">
+    <view class="sheet-panel diagnosis-panel" catchtap="onPanelTap">
+      <view class="sheet-title">衣橱搭配诊断</view>
+
+      <view class="diagnosis-kpi-grid">
+        <view class="diagnosis-kpi-card">
+          <view class="diagnosis-kpi-value">{{diagnosisReport.totalCount}}</view>
+          <view class="diagnosis-kpi-label">单品总数</view>
+        </view>
+        <view class="diagnosis-kpi-card">
+          <view class="diagnosis-kpi-value">{{diagnosisReport.totalValueText}}</view>
+          <view class="diagnosis-kpi-label">衣橱投入</view>
+        </view>
+        <view class="diagnosis-kpi-card">
+          <view class="diagnosis-kpi-value">{{diagnosisReport.avgWearText}}</view>
+          <view class="diagnosis-kpi-label">均穿频次</view>
+        </view>
+        <view class="diagnosis-kpi-card">
+          <view class="diagnosis-kpi-value">{{diagnosisReport.idleRateText}}</view>
+          <view class="diagnosis-kpi-label">闲置占比</view>
+        </view>
+      </view>
+
+      <view class="diagnosis-section-title">品类占比</view>
+      <view class="diagnosis-bars">
+        <view wx:for="{{diagnosisReport.categoryBreakdown}}" wx:key="id" class="diagnosis-bar-row">
+          <view class="diagnosis-bar-label">{{item.label}}</view>
+          <view class="diagnosis-bar-track">
+            <view class="diagnosis-bar-fill" style="width: {{item.percent}}%;"></view>
+          </view>
+          <view class="diagnosis-bar-count">{{item.count}}件</view>
+        </view>
+      </view>
+
+      <view wx:if="{{diagnosisReport.bestValueItem}}" class="diagnosis-highlight">
+        性价比之星：{{diagnosisReport.bestValueItem.title}}（已穿 {{diagnosisReport.bestValueItem.wearCount}} 次，{{diagnosisReport.bestValueItem.cpwText}}）
+      </view>
+
+      <view class="diagnosis-section-title">优化建议</view>
+      <view class="diagnosis-tips">
+        <view wx:for="{{diagnosisReport.tips}}" wx:key="*this" class="diagnosis-tip-item">• {{item}}</view>
+      </view>
+
+      <view class="sheet-actions editor-actions">
+        <button wx:if="{{diagnosisReport.idleCount > 0}}" class="secondary-btn sheet-action" bindtap="onDiagnosisFilterIdle">查看闲置单品</button>
+        <button class="primary-btn sheet-action" bindtap="onCloseDiagnosisSheet">知道了</button>
+      </view>
+    </view>
+  </view>
+
+  <onboarding-mask
+    show="{{showOnboardingMask}}"
+    step="{{onboardingStep}}"
+    title="{{onboardingTitle}}"
+    text="{{onboardingText}}"
+    bind:skip="onOnboardingSkip"
+    bind:next="onOnboardingNext"
+  />
+</view>

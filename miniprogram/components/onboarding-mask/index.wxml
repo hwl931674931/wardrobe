@@ -1,0 +1,13 @@
+<view wx:if="{{show}}" class="onboarding-mask">
+  <view class="onboarding-tip">
+    <view class="onboarding-step">{{step + 1}} / {{total}}</view>
+    <view class="onboarding-title">{{title}}</view>
+    <view class="onboarding-text">{{text}}</view>
+    <view class="onboarding-actions">
+      <view class="onboarding-skip" bindtap="onSkip">跳过</view>
+      <view class="onboarding-next" bindtap="onNext">
+        {{nextText || (step >= total - 1 ? '完成' : '下一步')}}
+      </view>
+    </view>
+  </view>
+</view>

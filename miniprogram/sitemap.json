@@ -1,0 +1,9 @@
+{
+  "desc": "closet codex sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

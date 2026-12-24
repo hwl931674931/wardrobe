@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全漏洞 / Security vulnerability
+    url: https://github.com/hwl931674931/wardrobe/security/advisories/new
+    about: 请私下报告安全问题，不要公开提 Issue / Report security issues privately.
+  - name: 配套服务问题 / wardrobe-api issues
+    url: https://github.com/hwl931674931/wardrobe-api/issues
+    about: 透明底生成服务本身的问题请提交到 wardrobe-api 仓库 / Issues in the transparent-image service belong in wardrobe-api.

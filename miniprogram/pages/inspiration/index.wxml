@@ -1,0 +1,183 @@
+<view class="page-shell inspiration-page">
+  <view class="section tab-strip">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="id"
+      class="feed-tab {{currentTab === item.id ? 'feed-tab-active' : ''}}"
+      data-tab="{{item.id}}"
+      bindtap="onTabTap"
+    >
+      {{item.label}}
+    </view>
+  </view>
+
+  <view class="section">
+    <scroll-view scroll-x class="filter-scroll" show-scrollbar="{{false}}">
+      <view class="pill-row">
+        <view
+          wx:for="{{filters}}"
+          wx:key="id"
+          class="filter-chip {{currentFilter === item.id ? 'filter-chip-active' : ''}}"
+          data-filter="{{item.id}}"
+          bindtap="onFilterTap"
+        >
+          {{item.label}}
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{transferLoading}}" class="section transfer-empty">正在加载穿搭分享...</view>
+
+  <view wx:elif="{{!leftColumn.length && !rightColumn.length}}" class="section transfer-empty">
+    暂无穿搭分享，快发布你的第一套搭配吧
+  </view>
+
+  <view wx:else class="section waterfall">
+    <view class="column">
+      <view wx:for="{{leftColumn}}" wx:key="id" class="post-card" data-id="{{item.id}}" bindtap="onPostCardTap">
+        <view class="post-image-wrap">
+          <view class="post-image-base"></view>
+          <image class="post-image" mode="widthFix" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view
+            class="favorite-badge {{favoriteMap[item.id] ? 'favorite-badge-active' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onToggleFavorite"
+          >
+            {{favoriteMap[item.id] ? '已喜欢' : '喜欢'}}
+          </view>
+          <view wx:if="{{item.sceneLabel}}" class="rotate-tag">{{item.sceneLabel}}</view>
+        </view>
+        <view class="post-body">
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-author">{{item.author}}</view>
+          <view class="post-summary">{{item.caption}}</view>
+          <view class="transfer-meta">
+            <text>{{item.likeCount}} 人喜欢</text>
+            <text>{{item.viewCount}} 次浏览</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="column">
+      <view wx:for="{{rightColumn}}" wx:key="id" class="post-card" data-id="{{item.id}}" bindtap="onPostCardTap">
+        <view class="post-image-wrap">
+          <view class="post-image-base"></view>
+          <image class="post-image" mode="widthFix" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view
+            class="favorite-badge {{favoriteMap[item.id] ? 'favorite-badge-active' : ''}}"
+            data-id="{{item.id}}"
+            catchtap="onToggleFavorite"
+          >
+            {{favoriteMap[item.id] ? '已喜欢' : '喜欢'}}
+          </view>
+          <view wx:if="{{item.sceneLabel}}" class="rotate-tag">{{item.sceneLabel}}</view>
+        </view>
+        <view class="post-body">
+          <view class="post-title">{{item.title}}</view>
+          <view class="post-author">{{item.author}}</view>
+          <view class="post-summary">{{item.caption}}</view>
+          <view class="transfer-meta">
+            <text>{{item.likeCount}} 人喜欢</text>
+            <text>{{item.viewCount}} 次浏览</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showTransferDetail}}" class="transfer-detail-mask" bindtap="onCloseTransferDetail">
+    <view class="transfer-detail-panel" catchtap="onTransferPanelTap">
+      <image class="transfer-detail-image" mode="aspectFill" webp="{{true}}" src="{{selectedTransferPost.image}}"></image>
+      <view class="transfer-detail-body">
+        <view class="transfer-detail-title">{{selectedTransferPost.title}}</view>
+        <view class="transfer-detail-author">{{selectedTransferPost.author}}</view>
+        <view wx:if="{{selectedTransferPost.sceneLabel}}" class="transfer-detail-price">{{selectedTransferPost.sceneLabel}}</view>
+        <view class="transfer-detail-summary">{{selectedTransferPost.caption}}</view>
+        <view wx:if="{{selectedTransferPost.outfitItems && selectedTransferPost.outfitItems.length > 1}}" class="detail-outfit-items">
+          <view wx:for="{{selectedTransferPost.outfitItems}}" wx:key="id" class="detail-outfit-chip">{{item.title}}</view>
+        </view>
+        <view class="transfer-detail-meta-row">
+          <view class="transfer-detail-meta">{{selectedTransferPost.viewCount}} 次浏览 · {{selectedTransferPost.likeCount}} 人喜欢</view>
+          <view wx:if="{{selectedTransferPost.isOwner}}" class="transfer-detail-util transfer-detail-util-danger" bindtap="onDeleteSelectedPost">删除</view>
+          <view wx:else class="transfer-detail-util" bindtap="onReportSelectedPost">举报</view>
+        </view>
+        <view class="transfer-detail-actions">
+          <view
+            class="transfer-detail-action transfer-detail-action-secondary"
+            data-id="{{selectedTransferPost.id}}"
+            bindtap="onToggleFavorite"
+          >
+            {{favoriteMap[selectedTransferPost.id] ? '取消喜欢' : '喜欢这套穿搭'}}
+          </view>
+          <view class="transfer-detail-action transfer-detail-action-primary" bindtap="onSyncSelectedTransferToWardrobe">跟着穿</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="floating-fab" bindtap="onFabTap">
+    <text class="floating-fab-icon">＋</text>
+  </view>
+
+  <view wx:if="{{showPublishPanel}}" class="transfer-detail-mask" bindtap="onClosePublishPanel">
+    <view class="transfer-detail-panel" catchtap="onTransferPanelTap">
+      <view class="sheet-title">发布穿搭</view>
+      <view class="publish-pick-hint">选择搭配单品（已选 {{publishSelectedIds.length}}/4 件，首件作为封面）</view>
+
+      <view class="publish-pick-row">
+        <view
+          wx:for="{{publishItems}}"
+          wx:key="id"
+          class="publish-pick {{publishSelectedMap[item.id] ? 'publish-pick-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="onPublishPickItem"
+        >
+          <view wx:if="{{publishSelectedMap[item.id]}}" class="publish-pick-order">{{publishSelectedMap[item.id]}}</view>
+          <image class="publish-pick-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view class="publish-pick-title">{{item.title}}</view>
+        </view>
+      </view>
+
+      <view class="editor-field">
+        <view class="editor-label">穿搭标题</view>
+        <input
+          class="editor-input"
+          value="{{publishTitle}}"
+          placeholder="如：法式通勤搭配"
+          bindinput="onPublishTitleInput"
+        />
+      </view>
+      <view class="editor-field">
+        <view class="editor-label">穿搭说明</view>
+        <textarea
+          class="editor-input editor-textarea"
+          value="{{publishCaption}}"
+          placeholder="这套穿搭适合什么场景、怎么搭"
+          bindinput="onPublishCaptionInput"
+        />
+      </view>
+      <view class="editor-field">
+        <view class="editor-label">场景</view>
+        <view class="pill-row">
+          <view
+            wx:for="{{publishScenes}}"
+            wx:key="id"
+            class="filter-chip {{publishScene === item.id ? 'filter-chip-active' : ''}}"
+            data-scene="{{item.id}}"
+            bindtap="onPublishSceneTap"
+          >
+            {{item.label}}
+          </view>
+        </view>
+      </view>
+
+      <view class="sheet-actions">
+        <button class="secondary-btn sheet-action" bindtap="onClosePublishPanel">取消</button>
+        <button class="primary-btn sheet-action" loading="{{publishSubmitting}}" bindtap="onPublishConfirm">发布</button>
+      </view>
+    </view>
+  </view>
+
+</view>

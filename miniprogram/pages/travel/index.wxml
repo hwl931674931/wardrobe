@@ -1,0 +1,232 @@
+<view class="page-shell travel-page">
+  <view class="travel-greeting-band" style="padding-top: {{topBlankPaddingTop}}px;">
+    <view class="travel-greeting-chip">旅行规划</view>
+    <view class="travel-greeting-line">
+      <text class="travel-greeting-name">轻启旅途，专属穿搭随行相伴</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <block wx:if="{{hasTrip}}">
+      <swiper
+        current="{{currentTripIndex}}"
+        bindchange="onTripSwiperChange"
+        indicator-dots="{{false}}"
+        autoplay="{{false}}"
+        circular="{{false}}"
+        style="height: 360rpx;"
+      >
+        <swiper-item wx:for="{{tripCards}}" wx:key="id">
+          <view class="section soft-card trip-card" style="height: 100%; box-sizing: border-box; margin-bottom: 0;">
+            <view class="trip-badge">{{item.weatherBadge}}</view>
+            <view class="trip-title">{{item.title}}</view>
+            <view class="trip-meta">{{item.duration}}</view>
+            <view class="trip-footer">
+              <view>
+                <view class="trip-weather">{{item.weather}}</view>
+                <view class="trip-meta">已打包 {{item.progressCount}}</view>
+              </view>
+            </view>
+            <button
+              size="mini"
+              catchtap="onShowCreateForm"
+              style="position: absolute; right: 188rpx; bottom: 34rpx; width: 76rpx; height: 76rpx; padding: 0; border: none; background: transparent; box-shadow: none; transform: scale(0.5); transform-origin: right bottom; display: flex; align-items: center; justify-content: center;"
+            ><image src="/images/icons/new.svg" mode="aspectFit" style="width: 76rpx; height: 76rpx;"></image></button>
+            <button
+              size="mini"
+              catchtap="onShowEditForm"
+              style="position: absolute; right: 108rpx; bottom: 34rpx; width: 76rpx; height: 76rpx; padding: 0; border: none; background: transparent; box-shadow: none; transform: scale(0.5); transform-origin: right bottom; display: flex; align-items: center; justify-content: center;"
+            ><image src="/images/icons/modify.svg" mode="aspectFit" style="width: 76rpx; height: 76rpx;"></image></button>
+            <button
+              size="mini"
+              catchtap="onDeleteTrip"
+              style="position: absolute; right: 34rpx; bottom: 34rpx; width: 84rpx; height: 84rpx; padding: 0; border: none; background: transparent; box-shadow: none; transform: scale(0.5); transform-origin: right bottom; display: flex; align-items: center; justify-content: center;"
+            ><image src="/images/icons/delete.svg" mode="aspectFit" style="width: 84rpx; height: 84rpx;"></image></button>
+          </view>
+        </swiper-item>
+      </swiper>
+    </block>
+    <block wx:else>
+      <view class="soft-card trip-card">
+        <view class="day-empty" style="position: relative; width: 100%; box-sizing: border-box;">
+          <button
+            size="mini"
+            catchtap="onShowCreateForm"
+            style="position: absolute; right: 34rpx; bottom: 34rpx; width: 92rpx; height: 92rpx; padding: 0; border: none; background: transparent; box-shadow: none; transform: scale(0.5); transform-origin: right bottom; display: flex; align-items: center; justify-content: center;"
+          ><image src="/images/icons/new.svg" mode="aspectFit" style="width: 92rpx; height: 92rpx;"></image></button>
+          <view class="day-empty-text">还没有旅程安排，轻点添一段新的行程</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view wx:if="{{showCreateForm}}" class="section soft-card packing-card">
+    <view class="packing-head">
+      <view class="packing-title">{{formMode === 'edit' ? '修改旅行计划' : '新增旅行计划'}}</view>
+      <view class="packing-count">{{createTripDays}} 天</view>
+    </view>
+
+    <picker mode="region" value="{{createForm.region}}" bindchange="onRegionChange">
+      <view class="packing-item">
+        <view class="packing-label">目的地</view>
+        <view class="meta-text">{{createForm.city}}</view>
+      </view>
+    </picker>
+
+    <picker
+      mode="date"
+      value="{{createForm.startDate}}"
+      start="{{today}}"
+      end="{{pickerMaxDate}}"
+      bindchange="onStartDateChange"
+    >
+      <view class="packing-item">
+        <view class="packing-label">出发日期</view>
+        <view class="meta-text">{{createForm.startDate}}</view>
+      </view>
+    </picker>
+
+    <picker
+      mode="date"
+      value="{{createForm.endDate}}"
+      start="{{createForm.startDate}}"
+      end="{{pickerMaxDate}}"
+      bindchange="onEndDateChange"
+    >
+      <view class="packing-item">
+        <view class="packing-label">返回日期</view>
+        <view class="meta-text">{{createForm.endDate}}</view>
+      </view>
+    </picker>
+
+    <view class="section">
+      <view class="secondary-btn" bindtap="onCancelCreateForm">取消</view>
+    </view>
+    <button class="primary-btn" loading="{{createPending}}" bindtap="onCreateTripConfirm">
+      {{formMode === 'edit' ? '更新旅行计划' : '创建旅行计划'}}
+    </button>
+  </view>
+
+  <block wx:if="{{hasTrip}}">
+    <view class="section">
+      <view class="section-title">旅途穿搭排期</view>
+      <scroll-view scroll-x class="day-scroll" show-scrollbar="{{false}}">
+        <view class="day-row">
+          <view
+            wx:for="{{dayCards}}"
+            wx:key="id"
+            class="day-card {{currentDay === item.id ? 'day-card-active' : ''}}"
+            data-day="{{item.id}}"
+            bindtap="onDayTap"
+          >
+            <view class="day-top">
+              <view class="day-label">{{item.label}}</view>
+              <view class="day-weather">{{item.weather}}</view>
+            </view>
+            <view class="day-date">{{item.date}}</view>
+            <view wx:if="{{item.hasOutfit}}" class="day-look" data-day="{{item.id}}" catchtap="onOpenWardrobePicker">
+              <image class="day-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.primaryImage}}"></image>
+              <image wx:if="{{item.secondaryImage}}" class="day-image day-image-secondary" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.secondaryImage}}"></image>
+              <view wx:if="{{item.extraCount > 0}}" class="day-look-count">+{{item.extraCount}}</view>
+              <view class="day-look-title">{{item.displayTitle}}</view>
+            </view>
+            <view wx:else class="day-empty" data-day="{{item.id}}" catchtap="onOpenWardrobePicker">
+              <view class="day-empty-plus">+</view>
+              <view class="day-empty-text">{{item.displayTitle}}</view>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="section soft-card packing-card">
+      <view class="packing-head">
+        <view class="packing-title">行李核对清单</view>
+        <view class="packing-head-actions">
+          <view class="packing-count">{{progressCount}}</view>
+          <view class="packing-add-btn" bindtap="onAddPack">新增</view>
+        </view>
+      </view>
+      <view wx:for="{{packingItems}}" wx:key="id" class="packing-swipe">
+        <view
+          class="packing-swipe-action packing-swipe-edit"
+          catchtap="onEditPack"
+          data-key="{{item.id}}"
+        >
+          编辑
+        </view>
+        <view
+          class="packing-swipe-action packing-swipe-delete"
+          catchtap="onDeletePack"
+          data-key="{{item.id}}"
+        >
+          删除
+        </view>
+        <view
+          class="packing-item packing-swipe-main"
+          data-key="{{item.id}}"
+          bindtap="onTogglePack"
+          bindtouchstart="onPackTouchStart"
+          bindtouchend="onPackTouchEnd"
+          style="transform: translateX({{swipedPackKey === item.id ? '-264rpx' : '0rpx'}});"
+        >
+          <view class="packing-check {{item.checked ? 'packing-check-active' : ''}}">
+            {{item.checked ? '✓' : ''}}
+          </view>
+          <view class="packing-label">{{item.label}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="primary-btn" bindtap="onGenerate">一键生成打包清单</view>
+  </block>
+
+  <view wx:if="{{showWardrobePicker}}" class="outfit-picker-mask" catchtap="onCloseWardrobePicker">
+    <view class="outfit-picker-panel" catchtap="noop">
+      <view class="outfit-picker-head">
+        <view>
+          <view class="packing-title">{{wardrobePickerDayLabel}} 搭配选择</view>
+          <view class="trip-meta">从衣橱里挑出当天想穿的单品</view>
+        </view>
+        <view class="section-head-action" bindtap="onCloseWardrobePicker">关闭</view>
+      </view>
+      <input
+        class="outfit-picker-search"
+        type="text"
+        value="{{wardrobePickerKeyword}}"
+        placeholder="搜索单品名称或标签"
+        confirm-type="search"
+        bindinput="onWardrobePickerKeywordInput"
+      />
+      <scroll-view scroll-y class="outfit-picker-scroll">
+        <view wx:for="{{wardrobePickerItems}}" wx:key="id" class="outfit-picker-item" data-id="{{item.id}}" bindtap="onToggleWardrobePickerItem">
+          <image class="outfit-picker-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view class="outfit-picker-copy">
+            <view class="outfit-picker-title">{{item.title}}</view>
+            <view class="trip-meta">{{item.displaySubCategory || '衣橱单品'}}</view>
+          </view>
+          <view class="outfit-picker-check {{item.checked ? 'outfit-picker-check-active' : ''}}">{{item.checked ? '✓' : ''}}</view>
+        </view>
+        <view wx:if="{{!wardrobePickerItems.length}}" class="day-empty">
+          <view class="day-empty-text">暂时没有找到合适的单品</view>
+        </view>
+      </scroll-view>
+      <view class="outfit-picker-actions">
+        <view class="secondary-btn" bindtap="onClearWardrobeSelection">清空</view>
+        <view class="primary-btn" bindtap="onConfirmWardrobeSelection">保存搭配</view>
+      </view>
+    </view>
+  </view>
+
+  <view
+    wx:if="{{showUndoDeleteBar}}"
+    style="position: fixed; left: 32rpx; right: 32rpx; bottom: 180rpx; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 20rpx; padding: 22rpx 24rpx; border-radius: 20px; background: rgba(255, 255, 255, 0.95); color: #57453C; box-shadow: 0 8px 24px rgba(206, 188, 174, 0.18); border: 1px solid #EAE0D8;"
+  >
+    <view style="flex: 1; font-size: 24rpx; line-height: 1.5;">已删除「{{undoDeleteTitle}}」，点击可撤销删除</view>
+    <button
+      size="mini"
+      catchtap="onUndoDeleteTrip"
+      style="min-width: 120rpx; height: 68rpx; line-height: 68rpx; padding: 0 20rpx; border-radius: 16px; border: none; background: #E9D8D0; color: #57453C; font-size: 24rpx; font-weight: 600;"
+    >撤销</button>
+  </view>
+</view>

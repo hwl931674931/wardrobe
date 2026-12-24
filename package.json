@@ -1,0 +1,15 @@
+{
+  "name": "wardrobe-repo-tools",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "cd cloudfunctions/aiGateway && npm install --no-audit --no-fund --no-save --no-package-lock",
+    "test": "node tools/run-tests.js",
+    "smoke:check": "node tools/smoke-check.js",
+    "lint": "node tools/smoke-check.js",
+    "check:public": "node tools/check-public-sanitization.js"
+  }
+}

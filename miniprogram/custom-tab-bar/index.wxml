@@ -1,0 +1,20 @@
+<view wx:if="{{!hidden}}" class="tab-shell">
+  <view class="tab-panel">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="path"
+      class="tab-item {{selected === item.path ? 'tab-item-active' : ''}}"
+      data-path="{{item.path}}"
+      bindtap="onSwitch"
+    >
+      <view wx:if="{{item.icon}}" class="tab-icon-wrap {{selected === item.path ? 'tab-icon-wrap-active' : ''}}">
+        <image class="tab-icon {{item.iconClass}}" src="{{item.icon}}" mode="aspectFit"></image>
+      </view>
+      <block wx:else>
+        <view class="tab-dot {{selected === item.path ? 'tab-dot-active' : ''}}"></view>
+        <text class="tab-short">{{item.short}}</text>
+      </block>
+      <text class="tab-label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

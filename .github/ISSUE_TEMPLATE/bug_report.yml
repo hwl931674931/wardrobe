@@ -1,0 +1,52 @@
+name: Bug 反馈 / Bug report
+description: 报告一个可复现的问题 / Report a reproducible problem
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ 请勿在此粘贴 API Key、`RELAY_SIGNING_SECRET`、OpenID、云环境 ID 等敏感信息。安全漏洞请按 SECURITY.md 私下报告。
+        ⚠️ Do not paste API keys, signing secrets, OpenIDs, or env IDs. Report vulnerabilities privately per SECURITY.md.
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Description
+      description: 发生了什么？期望的结果是什么？ / What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开衣橱页 / Open the wardrobe page
+        2. 上传图片 / Upload a photo
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及模块 / Area
+      options:
+        - 衣橱入库 / 透明底 (wardrobe import)
+        - 今日穿搭推荐 (daily outfit)
+        - 旅行打包 (travel)
+        - 灵感社区 (community)
+        - 部署 / 环境变量 (deployment)
+        - 其它 (other)
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: 版本信息 / Versions
+      placeholder: "wardrobe v0.1.0, wardrobe-api v0.1.0, 基础库 3.15.2, 开发者工具 1.06.x"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 云函数日志 / 报错截图 / Logs or screenshots
+      description: 请先脱敏 / Redact sensitive data first
+      render: text

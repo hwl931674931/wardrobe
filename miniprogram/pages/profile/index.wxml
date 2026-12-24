@@ -1,0 +1,164 @@
+<view class="page-shell profile-page">
+  <view class="topbar">
+    <view>
+      <view class="topbar-subtitle"></view>
+      <view class="topbar-title"></view>
+    </view>
+  </view>
+
+  <view class="section soft-card profile-hero {{!isLoggedIn ? 'profile-hero-guest' : ''}}" bindtap="onHeroTap">
+    <view class="profile-avatar profile-avatar-image-wrap">
+      <image class="profile-avatar-image" src="{{avatarUrl || defaultAvatarUrl}}" mode="aspectFill"></image>
+    </view>
+    <view class="profile-meta {{!isLoggedIn ? 'profile-meta-guest' : ''}}">
+      <view class="profile-name-row">
+        <view class="profile-name">{{profileName}}</view>
+        <image
+          class="profile-gender-icon"
+          src="{{profileGenderIcon}}"
+          mode="aspectFit"
+          catchtap="onGenderToggle"
+        ></image>
+      </view>
+      <view wx:if="{{isLoggedIn}}" class="profile-tags">
+        <view class="profile-tag" catchtap="onHeightWeightTap">{{profileSizeText}}</view>
+        <view wx:if="{{profileStyleTag}}" class="profile-tag">{{profileStyleTag}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section stats-grid">
+    <view
+      wx:for="{{stats}}"
+      wx:key="title"
+      class="stat-card"
+      data-action="{{item.action}}"
+      data-route="{{item.route}}"
+      bindtap="onCardTap"
+    >
+      <view class="stat-title">{{item.title}}</view>
+      <view class="stat-summary">{{item.summary}}</view>
+    </view>
+  </view>
+
+  <view class="section soft-card preference-panel">
+    <block wx:for="{{preferences}}" wx:key="id">
+      <view
+        class="preference-row"
+        data-key="{{item.id}}"
+        bindtap="onPreferenceTap"
+      >
+        <view class="preference-label">{{item.label}}</view>
+        <view class="preference-value">{{item.value}}</view>
+      </view>
+    </block>
+  </view>
+
+  <button class="secondary-btn profile-action-btn" open-type="feedback">问题反馈</button>
+  <button wx:if="{{isLoggedIn}}" class="secondary-btn profile-action-btn" bindtap="onLogoutTap">退出登录</button>
+
+  <view wx:if="{{showLoginSheet}}" class="login-mask" bindtap="onLoginCancel">
+    <view class="login-sheet" catchtap="onLoginPanelTap">
+      <view class="login-title">微信登录</view>
+
+      <button class="login-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="login-avatar-image" src="{{pendingAvatarUrl || defaultAvatarUrl}}" mode="aspectFill"></image>
+        <view class="login-avatar-tip">{{pendingAvatarTempFilePath ? "重新选择头像" : "选择微信头像"}}</view>
+      </button>
+
+      <input
+        class="login-nickname-input"
+        type="nickname"
+        maxlength="20"
+        value="{{pendingNickname}}"
+        placeholder="填写微信昵称"
+        bindinput="onNicknameInput"
+        bindblur="onNicknameBlur"
+      />
+
+      <view class="login-actions">
+        <button class="secondary-btn login-action" disabled="{{loginPending}}" bindtap="onLoginCancel">
+          取消
+        </button>
+        <button class="primary-btn login-action" loading="{{loginPending}}" bindtap="onLoginConfirm">
+          确认登录
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showMeasureSheet}}" class="login-mask" bindtap="onMeasureCancel">
+    <view class="login-sheet measure-sheet" catchtap="onMeasurePanelTap">
+      <view class="login-title">填写身高体重</view>
+
+      <view class="measure-row">
+        <view class="measure-label">身高</view>
+        <view class="measure-input-wrap">
+          <input
+            class="measure-input"
+            type="digit"
+            maxlength="6"
+            value="{{pendingHeight}}"
+            placeholder="请输入"
+            bindinput="onHeightInput"
+          />
+          <view class="measure-unit">cm</view>
+        </view>
+      </view>
+
+      <view class="measure-row">
+        <view class="measure-label">体重</view>
+        <view class="measure-input-wrap">
+          <input
+            class="measure-input"
+            type="digit"
+            maxlength="6"
+            value="{{pendingWeight}}"
+            placeholder="请输入"
+            bindinput="onWeightInput"
+          />
+          <view class="measure-unit">kg</view>
+        </view>
+      </view>
+
+      <view class="login-actions measure-actions">
+        <button class="secondary-btn login-action" disabled="{{measurePending}}" bindtap="onMeasureCancel">
+          取消
+        </button>
+        <button class="primary-btn login-action" loading="{{measurePending}}" bindtap="onMeasureConfirm">
+          保存
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showPreferenceSheet}}" class="login-mask" bindtap="onPreferenceSheetClose">
+    <view class="login-sheet preference-sheet" catchtap="onPreferencePanelTap">
+      <view class="login-title">{{preferenceSheetTitle}}</view>
+      <view class="preference-sheet-options">
+        <view
+          wx:for="{{preferenceSheetOptions}}"
+          wx:key="*this"
+          class="preference-sheet-option {{preferenceSheetValue === item ? 'preference-sheet-option-active' : ''}}"
+          data-value="{{item}}"
+          bindtap="onPreferenceOptionTap"
+        >
+          <view class="preference-sheet-option-text">{{item}}</view>
+          <view wx:if="{{preferenceSheetValue === item}}" class="preference-sheet-option-mark">已选</view>
+        </view>
+      </view>
+      <view class="login-actions measure-actions">
+        <button class="secondary-btn login-action" bindtap="onPreferenceSheetClose">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <onboarding-mask
+    show="{{showOnboardingMask}}"
+    step="{{onboardingStep}}"
+    title="{{onboardingTitle}}"
+    text="{{onboardingText}}"
+    bind:skip="onOnboardingSkip"
+    bind:next="onOnboardingNext"
+  />
+</view>

@@ -1,0 +1,97 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/wardrobe/index",
+    "pages/travel/index",
+    "pages/inspiration/index",
+    "pages/profile/index"
+  ],
+  "subpackages": [
+    {
+      "root": "pages/profile-favorites",
+      "name": "profileFavorites",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/profile-records",
+      "name": "profileRecords",
+      "pages": [
+        "index"
+      ]
+    },
+    {
+      "root": "pages/profile-travel",
+      "name": "profileTravel",
+      "pages": [
+        "index"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/profile/index": {
+      "network": "all",
+      "packages": [
+        "profileFavorites",
+        "profileRecords",
+        "profileTravel"
+      ]
+    }
+  },
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#f8f3f0",
+    "backgroundTextStyle": "dark"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于天气和出行穿搭推荐"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "custom": true,
+    "color": "#7d726a",
+    "selectedColor": "#74575b",
+    "backgroundColor": "#f8f3f0",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "\u200B",
+        "iconPath": "images/tab/placeholder.png",
+        "selectedIconPath": "images/tab/placeholder-active.png"
+      },
+      {
+        "pagePath": "pages/wardrobe/index",
+        "text": "\u200B",
+        "iconPath": "images/tab/placeholder.png",
+        "selectedIconPath": "images/tab/placeholder-active.png"
+      },
+      {
+        "pagePath": "pages/travel/index",
+        "text": "\u200B",
+        "iconPath": "images/tab/placeholder.png",
+        "selectedIconPath": "images/tab/placeholder-active.png"
+      },
+      {
+        "pagePath": "pages/inspiration/index",
+        "text": "\u200B",
+        "iconPath": "images/tab/placeholder.png",
+        "selectedIconPath": "images/tab/placeholder-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "\u200B",
+        "iconPath": "images/tab/placeholder.png",
+        "selectedIconPath": "images/tab/placeholder-active.png"
+      }
+    ]
+  }
+}

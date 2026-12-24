@@ -1,0 +1,298 @@
+<view class="page-shell home-page">
+  <view class="home-greeting-band" style="padding-top: {{greetingPaddingTop}}px;">
+    <view class="home-greeting-chip">{{greetingIcon}} {{greetingMoment}}</view>
+    <view class="home-greeting-line">
+      <text class="home-greeting-title">{{greetingLabel}}</text>
+      <text class="home-greeting-name">{{greetingName}}</text>
+    </view>
+    <view class="home-greeting-copy">{{greetingHint}}</view>
+  </view>
+
+  <view class="section soft-card weather-card">
+    <view class="weather-badge">{{weatherBadgeText}}</view>
+    <view class="weather-meta">
+      <view class="weather-meta-city">{{weatherCity}}</view>
+      <view class="weather-meta-divider"></view>
+      <view class="weather-meta-temp">{{weatherTemp}}</view>
+    </view>
+    <view class="weather-main">
+      <view class="weather-icon">
+        <image wx:if="{{weatherIconSvg}}" class="weather-icon-svg" src="{{weatherIconSvg}}" mode="aspectFit"></image>
+        <text wx:else>{{weatherIcon}}</text>
+      </view>
+      <view class="weather-copy">
+        <view class="weather-title">{{weatherTitle}}</view>
+        <view class="meta-text">{{weatherTips}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="pill-row pill-row-grid">
+      <view
+        wx:for="{{scenes}}"
+        wx:key="id"
+        class="pill pill-grid-item {{selectedScene === item.id ? 'pill-active' : ''}}"
+        data-scene="{{item.id}}"
+        bindtap="onSceneTap"
+      >
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section soft-card hero-card">
+    <view class="hero-visual" bindtap="onHeroVisualTap">
+      <view
+        wx:if="{{showHeroTopSlot}}"
+        id="hero-slot-top"
+        class="hero-slot hero-slot-top"
+        style="{{heroTopSlotStyle}}"
+        data-slot="top"
+        data-drag-key="top"
+        catchtap="onHeroSlotTap"
+        catchtouchstart="onHeroSlotTouchStart"
+        catchtouchmove="onHeroSlotTouchMove"
+        catchtouchend="onHeroSlotTouchEnd"
+        catchtouchcancel="onHeroSlotTouchCancel"
+      >
+        <image wx:if="{{heroTopSlot.image}}" class="hero-slot-image" mode="aspectFill" webp="{{true}}" src="{{heroTopSlot.image}}"></image>
+        <view wx:else class="hero-slot-placeholder">
+          <view class="hero-slot-placeholder-title">{{heroTopSlot.title}}</view>
+          <view class="hero-slot-placeholder-copy">{{heroTopSlot.subtitle}}</view>
+        </view>
+      </view>
+
+      <view
+        wx:if="{{showHeroBottomSlot}}"
+        id="hero-slot-bottom"
+        class="hero-slot hero-slot-bottom"
+        style="{{heroBottomSlotStyle}}"
+        data-slot="bottom"
+        data-drag-key="bottom"
+        catchtap="onHeroSlotTap"
+        catchtouchstart="onHeroSlotTouchStart"
+        catchtouchmove="onHeroSlotTouchMove"
+        catchtouchend="onHeroSlotTouchEnd"
+        catchtouchcancel="onHeroSlotTouchCancel"
+      >
+        <image wx:if="{{heroBottomSlot.image}}" class="hero-slot-image" mode="aspectFill" webp="{{true}}" src="{{heroBottomSlot.image}}"></image>
+        <view wx:else class="hero-slot-placeholder">
+          <view class="hero-slot-placeholder-title">{{heroBottomSlot.title}}</view>
+          <view class="hero-slot-placeholder-copy">{{heroBottomSlot.subtitle}}</view>
+        </view>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots && showHeroTopSlot}}"
+        class="hero-slot-badge"
+        style="{{heroTopSlotBadgeStyle}}"
+        aria-label="{{heroTopSlot.empty ? '添加上衣' : '更换上衣'}}"
+        data-slot="top"
+        hover-class="none"
+        catchtap="onHeroSlotBadgeTap"
+      >
+        <image class="hero-slot-badge-icon" src="/images/icons/home-refresh.svg" mode="aspectFit"></image>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots && showHeroTopSlot && !heroTopSlot.empty}}"
+        class="hero-slot-delete"
+        style="{{heroTopSlotDeleteStyle}}"
+        aria-label="删除上衣"
+        data-slot="top"
+        hover-class="none"
+        catchtap="onHeroSlotDeleteTap"
+      >
+        <image class="hero-slot-delete-icon" src="/images/icons/card_delete.svg" mode="aspectFit"></image>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots && showHeroBottomSlot}}"
+        class="hero-slot-badge"
+        style="{{heroBottomSlotBadgeStyle}}"
+        aria-label="{{heroBottomSlot.empty ? '添加下装' : '更换下装'}}"
+        data-slot="bottom"
+        hover-class="none"
+        catchtap="onHeroSlotBadgeTap"
+      >
+        <image class="hero-slot-badge-icon" src="/images/icons/home-refresh.svg" mode="aspectFit"></image>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots && showHeroBottomSlot && !heroBottomSlot.empty}}"
+        class="hero-slot-delete"
+        style="{{heroBottomSlotDeleteStyle}}"
+        aria-label="删除下装"
+        data-slot="bottom"
+        hover-class="none"
+        catchtap="onHeroSlotDeleteTap"
+      >
+        <image class="hero-slot-delete-icon" src="/images/icons/card_delete.svg" mode="aspectFit"></image>
+      </view>
+
+      <view
+        wx:for="{{heroExtraSlots}}"
+        wx:key="dragKey"
+        id="hero-extra-{{item.itemId}}"
+        class="hero-slot hero-extra-slot"
+        style="{{item.style}}"
+        data-item-id="{{item.itemId}}"
+        data-drag-key="{{item.dragKey}}"
+        catchtap="onHeroExtraSlotTap"
+        catchtouchstart="onHeroSlotTouchStart"
+        catchtouchmove="onHeroSlotTouchMove"
+        catchtouchend="onHeroSlotTouchEnd"
+        catchtouchcancel="onHeroSlotTouchCancel"
+      >
+        <image class="hero-slot-image" mode="aspectFill" webp="{{true}}" src="{{item.image}}"></image>
+        <view class="hero-slot-caption hero-extra-slot-caption">
+          <view class="hero-slot-caption-text hero-extra-slot-label">{{item.categoryLabel}}</view>
+        </view>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots}}"
+        wx:for="{{heroExtraSlots}}"
+        wx:key="itemId"
+        class="hero-slot-badge"
+        style="{{item.badgeStyle}}"
+        aria-label="更换单品"
+        data-item-id="{{item.itemId}}"
+        hover-class="none"
+        catchtap="onHeroExtraSlotBadgeTap"
+      >
+        <image class="hero-slot-badge-icon" src="/images/icons/home-refresh.svg" mode="aspectFit"></image>
+      </view>
+
+      <view
+        wx:if="{{canEditHeroSlots}}"
+        wx:for="{{heroExtraSlots}}"
+        wx:key="itemId"
+        class="hero-slot-delete"
+        style="{{item.deleteStyle}}"
+        aria-label="删除单品"
+        data-item-id="{{item.itemId}}"
+        hover-class="none"
+        catchtap="onHeroExtraSlotDeleteTap"
+      >
+        <image class="hero-slot-delete-icon" src="/images/icons/card_delete.svg" mode="aspectFit"></image>
+      </view>
+
+      <view wx:if="{{heroRecommendationStatus === 'checking'}}" class="hero-status-overlay">
+        <view class="hero-empty-title">推荐穿搭生成中</view>
+      </view>
+
+      <view wx:if="{{showHeroCanvasHint}}" class="hero-canvas-hint">
+        <view class="hero-canvas-hint-title">点击空白区域添加单品</view>
+      </view>
+
+      <view class="hero-copy">
+        <image class="hero-copy-label-icon" src="/images/icons/home-ai-recommend.svg" mode="widthFix"></image>
+        <view class="hero-copy-text">{{heroCopyText}}</view>
+      </view>
+    </view>
+    <view class="hero-actions">
+      <view class="primary-btn {{heroActionDisabled || outfitSavePending ? 'primary-btn-disabled' : ''}}" bindtap="onPrimaryTap">{{heroActionText}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <view class="section-head-title">{{moreTitleText}}</view>
+      <view class="section-head-action" bindtap="onViewAll">{{viewAllText}}</view>
+    </view>
+    <scroll-view scroll-x class="option-scroll" show-scrollbar="{{false}}">
+      <view class="option-row">
+        <view
+          wx:for="{{currentScene.options}}"
+          wx:key="title"
+          class="option-card"
+          data-title="{{item.title}}"
+          bindtap="onOptionTap"
+        >
+          <view class="option-image-wrap">
+            <view class="option-image-base"></view>
+            <image class="option-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          </view>
+          <view class="option-title">{{item.title}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view wx:if="{{showWardrobePicker}}" class="outfit-picker-mask" catchtap="onCloseWardrobePicker">
+    <view class="outfit-picker-panel" catchtap="noop">
+      <view class="outfit-picker-head">
+        <view>
+          <view class="section-head-title">{{wardrobePickerTitle}}</view>
+          <view class="meta-text">
+            {{wardrobePickerMode === 'extra' ? '点击空白区域可以继续添加外套或鞋包' : wardrobePickerMode === 'canvas' ? '从衣橱中挑一件加入当前穿搭画布' : '从衣橱中挑一件替换当前搭配'}}
+          </view>
+        </view>
+        <view class="section-head-action" bindtap="onCloseWardrobePicker">关闭</view>
+      </view>
+      <input
+        class="outfit-picker-search"
+        type="text"
+        value="{{wardrobePickerKeyword}}"
+        placeholder="搜索单品"
+        confirm-type="search"
+        bindinput="onWardrobePickerKeywordInput"
+      />
+      <scroll-view
+        wx:if="{{(wardrobePickerMode === 'extra' || wardrobePickerMode === 'canvas') && wardrobePickerCategories.length}}"
+        scroll-x
+        class="outfit-picker-category-scroll"
+        show-scrollbar="{{false}}"
+      >
+        <view class="outfit-picker-category-row">
+          <view
+            wx:for="{{wardrobePickerCategories}}"
+            wx:key="id"
+            class="outfit-picker-category {{item.active ? 'outfit-picker-category-active' : ''}}"
+            data-category="{{item.id}}"
+            bindtap="onWardrobePickerCategoryTap"
+          >
+            <text>{{item.label}}</text>
+            <text class="outfit-picker-category-count">{{item.count}}</text>
+          </view>
+        </view>
+      </scroll-view>
+      <scroll-view scroll-y class="outfit-picker-scroll">
+        <view
+          wx:for="{{wardrobePickerItems}}"
+          wx:key="id"
+          class="outfit-picker-item"
+          data-id="{{item.id}}"
+          bindtap="onToggleWardrobePickerItem"
+        >
+          <image class="outfit-picker-image" mode="aspectFill" lazy-load="{{true}}" webp="{{true}}" src="{{item.image}}"></image>
+          <view class="outfit-picker-copy">
+            <view class="outfit-picker-title">{{item.title}}</view>
+            <view class="meta-text">{{item.kind || '衣橱单品'}}</view>
+          </view>
+          <view class="outfit-picker-check {{item.checked ? 'outfit-picker-check-active' : ''}}">
+            {{item.checked ? '✓' : ''}}
+          </view>
+        </view>
+        <view wx:if="{{!wardrobePickerItems.length}}" class="outfit-picker-empty">
+          <view class="meta-text">没有找到匹配的衣物</view>
+        </view>
+      </scroll-view>
+      <view class="outfit-picker-actions">
+        <view class="secondary-btn" bindtap="onClearWardrobePickerSelection">{{wardrobePickerSecondaryText}}</view>
+        <view class="primary-btn" bindtap="onConfirmWardrobePicker">{{wardrobePickerPrimaryText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <onboarding-mask
+    show="{{showOnboardingMask}}"
+    step="{{onboardingStep}}"
+    title="{{onboardingTitle}}"
+    text="{{onboardingText}}"
+    bind:skip="onOnboardingSkip"
+    bind:next="onOnboardingNext"
+  />
+</view>
