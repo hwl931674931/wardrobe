@@ -2,6 +2,31 @@
   padding: 24rpx;
 }
 
+.record-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 24rpx 16rpx;
+}
+
+.record-summary-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.record-summary-num {
+  color: var(--text-primary, #3d2f2d);
+  font-size: 36rpx;
+  font-weight: 800;
+}
+
+.record-summary-label {
+  color: var(--text-secondary, #8d817b);
+  font-size: 22rpx;
+}
+
 .record-head {
   display: flex;
   align-items: flex-start;

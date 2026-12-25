@@ -225,9 +225,18 @@ Page({
   syncPage() {
     const state = app.getState();
     const records = buildRecordCards(state);
+    const { summarizeMonthlyOutfits, calculateWearStreak } = require("../../utils/outfit-calendar");
+    const now = new Date();
+    const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const rawRecords = Array.isArray(state && state.outfitRecords) ? state.outfitRecords : [];
+    const summary = summarizeMonthlyOutfits(now.getFullYear(), now.getMonth() + 1, rawRecords);
+    const wearStreak = calculateWearStreak(rawRecords, todayKey);
     this.setData({
       records,
-      count: records.length
+      count: records.length,
+      monthLoggedDays: summary.loggedDays,
+      wearStreak,
+      monthCoverageText: `${Math.round(summary.coverageRate * 100)}%`
     });
   },
 
