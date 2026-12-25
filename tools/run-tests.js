@@ -17,6 +17,8 @@ const tests = [
   "tools/localdebug/test-open-meteo.js",
   "tools/localdebug/test-init-cloud-db.js",
   "tools/localdebug/test-theme-system.js",
+  "tools/localdebug/test-theme-contrast.js",
+  "tools/localdebug/test-select-theme.js",
   "tools/localdebug/test-arcai-worker.js",
   "tools/localdebug/test-improvements.js",
   "tools/localdebug/test-ai-stage-report.js",
