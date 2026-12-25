@@ -50,14 +50,15 @@
 
 - **部署期 1 条命令切换默认皮肤**（也支持 `--lock` 锁定皮肤隐藏运行时切换）：
   ```bash
-  npm run theme:list           # 查看全部 8 套皮肤
+  npm run theme:list           # 查看全部 10 套皮肤
   npm run theme:set -- sage    # 设为默认皮肤（自动更新 miniprogram/config/theme.js）
+  npm run theme:check          # 校验全部皮肤 20 项 CSS Token 与 WCAG AA (≥ 4.5:1) 对比度
   ```
 - **应用内切换**：用户也可在小程序「个人中心 → 外观皮肤」随时点击色卡切换并持久化。
 
-| 森系鼠尾草 (`sage`) | 极简暗夜 (`obsidian`) | 柔雾樱花 (`sakura`) | 海盐丹宁 (`denim`) | 8 套皮肤切换器 |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="./docs/screenshots/themes/theme-sage.png" width="150" alt="森系鼠尾草" /> | <img src="./docs/screenshots/themes/theme-obsidian.png" width="150" alt="极简暗夜" /> | <img src="./docs/screenshots/themes/theme-sakura.png" width="150" alt="柔雾樱花" /> | <img src="./docs/screenshots/themes/theme-denim.png" width="150" alt="海盐丹宁" /> | <img src="./docs/screenshots/themes/profile-themes.png" width="150" alt="8 套皮肤切换器" /> |
+| 森系鼠尾草 (`sage`) | 极简暗夜 (`obsidian`) | 柔雾樱花 (`sakura`) | 莫兰迪蓝灰 (`slate`) | 抹茶拿铁 (`matcha`) | 10 套皮肤与备份导出 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| <img src="./docs/screenshots/themes/theme-sage.png" width="135" alt="森系鼠尾草" /> | <img src="./docs/screenshots/themes/theme-obsidian.png" width="135" alt="极简暗夜" /> | <img src="./docs/screenshots/themes/theme-sakura.png" width="135" alt="柔雾樱花" /> | <img src="./docs/screenshots/themes/theme-slate.png" width="135" alt="莫兰迪蓝灰" /> | <img src="./docs/screenshots/themes/theme-matcha.png" width="135" alt="抹茶拿铁" /> | <img src="./docs/screenshots/themes/profile-themes.png" width="135" alt="10 套皮肤切换器" /> |
 
 ### ✨ 为什么选择这套方案？
 
@@ -104,16 +105,17 @@ flowchart LR
      ```
 5. （可选）如需使用未登录态的示例展示图，可将默认图上传至你的云存储，并更新 [miniprogram/utils/data.js](./miniprogram/utils/data.js) 中的 `DEFAULT_CLOUD_IMAGE_ROOT`。
 
-#### 第 2 步：部署配套服务 `wardrobe-api`
-1. 拉取并部署 **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** 项目到支持 HTTPS 的服务器或容器平台（本仓库当前版本兼容 **wardrobe-api `v0.1.x`**，建议 `git checkout v0.1.0` 部署对应版本）。
-2. 记下服务的 HTTPS 根地址（不带末尾路径，例如 `https://api.your-domain.com`）以及与服务端一致的签名密钥 `RELAY_SIGNING_SECRET`。
+#### 第 2 步：选择透明底后端模式（二选一）
+- **模式 A（对接 `wardrobe-api`）**：拉取并部署 **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)**（兼容 **`v1.0.x`**，建议 `git checkout v1.0.0`），记下 HTTPS 根地址与签名密钥 `RELAY_SIGNING_SECRET`（详见 [docs/deployment-wardrobe-api.md](./docs/deployment-wardrobe-api.md)）。
+- **模式 B（免服务器阿里云直连）**：无需部署任何后端，直接按 [docs/deployment-aliyun-serverless.md](./docs/deployment-aliyun-serverless.md) 在 `aiGateway` 配置 `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope` 与阿里云异步图生图环境变量。
 
-#### 第 3 步：上传并部署云函数
-在微信开发者工具中，依次对 `cloudfunctions/` 下全部 **10 个云函数**右键选择「上传并部署：云端安装依赖」：
+#### 第 3 步：上传并部署全部 11 个云函数
+在微信开发者工具中，依次对 `cloudfunctions/` 下全部 **11 个云函数**右键选择「上传并部署：云端安装依赖」（也可参考 [docs/cloudbase-cli-deploy.md](./docs/cloudbase-cli-deploy.md) 使用 `cloudbaserc.json.example` 一键批量部署）：
 
 | 云函数 | 用途 | 推荐超时时间 |
 |---|---|---|
-| `aiGateway` | 统一 AI 网关（透明图任务转发、视觉识图、通用文本推荐路由） | 60s |
+| `initCloudDb` | 一键幂等初始化全部 11 个云数据库集合 | 20s |
+| `aiGateway` | 统一 AI 网关（FastAPI 中继 / 阿里云异步 `<60s` 直连 / 视觉识图） | 60s |
 | `wardrobeMatting_Worker` | 衣物异步上传处理状态机（含定时触发器） | 60s |
 | `aiClothParse` | 衣物结构化属性识别 | 60s |
 | `aiMatchOutfit` | 结合天气、性别、温度预筛的今日穿搭推荐 | 60s |
@@ -164,23 +166,21 @@ flowchart LR
 
 完成以上 5 步，在微信开发者工具点击「编译」，即可立即使用属于自己的 AI 衣橱管理工具！
 
-### 🔗 配套服务版本兼容
+### 🔗 配套服务版本兼容与工程文档
 
 | wardrobe（本仓库） | wardrobe-api | 接口契约 |
 |---|---|---|
-| `v0.1.x` | `v0.1.x` | `POST/GET /v1/wardrobe/transparent-tasks`、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`，HMAC 短时令牌（`RELAY_SIGNING_SECRET`） |
+| `v1.0.x` | `v1.0.x`（模式 A 可选；模式 B 无需部署） | `POST/GET /v1/wardrobe/transparent-tasks`、`POST /v1/wardrobe/precheck`、`POST /v1/wardrobe/describe`、`GET /health/ready`，HMAC 短时令牌（`RELAY_SIGNING_SECRET`） |
 
-升级任一仓库前请先查看各自的 `CHANGELOG.md`，接口契约变化会在其中注明。
+更多文档：[阿里云无服务器部署](./docs/deployment-aliyun-serverless.md) · [wardrobe-api 部署](./docs/deployment-wardrobe-api.md) · [CloudBase CLI 批量部署](./docs/cloudbase-cli-deploy.md) · [上线前检查清单](./docs/deployment-checklist.md) · [自定义皮肤指南](./docs/skin-authoring.md) · [错误码排障](./docs/error-codes.md) · [隐私与合规](./docs/privacy-and-compliance.md) · [升级至 v1.0.0](./docs/upgrade-v1.md)
 
-### 🧪 本地回归测试
+### 🧪 本地回归测试与门禁
 
 需要 Node.js 18+。首次运行先安装 `aiGateway` 云函数依赖（`pngjs` 等）：
 
 ```bash
 npm run setup        # 安装测试所需的云函数依赖
-npm test             # 运行全部回归测试（纯本地，无网络请求、无需任何密钥）
-npm run lint         # 语法冒烟检查
-npm run check:public # 公开仓库脱敏守卫检查（防密钥/AppID/云环境 ID 误提交）
+npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG 校验 + 冒烟检查 + 74 套离线回归测试
 ```
 
 ### 🔒 隐私与第三方服务说明
@@ -241,42 +241,48 @@ Scan the WeChat Mini Program code below to try the live demo (**饭饭ootd**) di
 - **Travel Outfits & AI Packing Checklists**: Plan daily travel outfits against destination weather forecasts and generate smart supplemental packing checklists with one tap.
 - **Outfit Sharing Community with Built-in Moderation**: Share multi-item outfits, save community looks to a dedicated "Follow Outfit" collection without polluting your personal garment inventory, and enforce WeChat `msgSecCheck` (v2), `imgSecCheck`, owner-only deletion, and user reporting.
 
-### 🧩 Companion API Service: [wardrobe-api](https://github.com/hwl931674931/wardrobe-api)
+### 🎨 10 Built-in WCAG AA Skins (1-Command Deploy Selection + Live Switching)
 
-The transparent garment generation and structured garment parsing pipeline (`arcai-transparent-v1`) relies on the companion backend project **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)**:
+Ship with 10 curated skins (`cream`, `sage`, `obsidian` Dark Mode, `sakura`, `denim`, `lavender`, `caramel`, `mono`, `slate`, `matcha`), all verified in CI for 20 CSS custom properties and `>= 4.5:1` WCAG AA contrast:
 
-- **Companion Repository**: https://github.com/hwl931674931/wardrobe-api (deploy it alongside this Mini Program and point `WARDROBE_TRANSPARENT_BASE_URL` in the `aiGateway` Cloud Function to your deployed `wardrobe-api` HTTPS origin).
-- **How It Connects**: The Mini Program client never holds external AI keys. `wardrobeMatting_Worker` calls `aiGateway`, which signs short-lived HMAC relay tokens (`RELAY_SIGNING_SECRET`) to create and poll jobs on `wardrobe-api` (`/v1/wardrobe/transparent-tasks`), verifies alpha transparency, and saves the resulting PNG directly into your WeChat Cloud Storage.
+```bash
+npm run theme:list           # list all 10 built-in skins
+npm run theme:set -- sage    # set default skin at deploy time (add --lock to hide runtime picker)
+npm run theme:check          # verify tokens & WCAG AA contrast
+```
+
+### 🧩 Dual Deployment Modes (Choose Mode A or Mode B)
+
+Switch via `WARDROBE_TRANSPARENT_PROVIDER` in `aiGateway`:
+
+- **Mode A — Companion `wardrobe-api` (`fastapi`, default)**: Pairs with **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.0.x`) for dedicated background task queues, rate limits, quotas, multi-channel vision fallback, and HMAC-signed relay authentication.
+- **Mode B — Zero-Server Aliyun Direct (`aliyun-dashscope`)**: Runs 100% inside WeChat CloudBase with **no backend server**—splits async image-to-image (`X-DashScope-Async: enable`), status polling, pure-JS border flood-fill alpha matting, and attribute parsing into `<60s` steps (see [docs/deployment-aliyun-serverless.md](./docs/deployment-aliyun-serverless.md)).
 
 ### 🚀 5-Step Quick Deployment on WeChat CloudBase
 
 1. **Configure Mini Program & CloudBase**:
    - Replace `"appid": "touristappid"` in [project.config.json](./project.config.json) with your WeChat Mini Program `AppID`.
-   - Enable CloudBase in WeChat DevTools and set your `envId` in [miniprogram/envList.js](./miniprogram/envList.js) (or run `.\scripts\apply-env.ps1` with `CLOSET_CLOUD_ENV_ID`).
-2. **Deploy `wardrobe-api`**:
-   - Deploy **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (compatible with **`v0.1.x`**; `git checkout v0.1.0`) to an HTTPS endpoint and note its origin URL and `RELAY_SIGNING_SECRET`.
-3. **Upload & Deploy the 10 Cloud Functions**:
-   - In WeChat DevTools, upload and deploy all 10 functions under `cloudfunctions/` with cloud dependency installation (`aiGateway`, `wardrobeMatting_Worker`, `aiClothParse`, `aiMatchOutfit`, `aiWeatherRecommendationCheck`, `aiTravelPackingList`, `weatherNow`, `reverseGeocode`, `transfer`, `authLogin`).
-   - Raise function timeouts in CloudBase Console (recommended `60s` for AI functions) and deploy the timer trigger for `wardrobeMatting_Worker`.
-4. **Set Environment Variables** (per function in CloudBase Console; template in [config/ai.env.example](./config/ai.env.example)):
-   - `aiGateway`: `WARDROBE_TRANSPARENT_BASE_URL`, `RELAY_SIGNING_SECRET`, `ARCAI_HOST` (e.g. `https://api.example.com/v1`), `ARCAI_VISION_API_KEY`, `ARCAI_VISION_MODEL`, optional `LLM_HOST` / `LLM_API_KEY` / `LLM_MODEL`, and `AI_GATEWAY_FUNCTION_TIMEOUT_MS=60000`.
-   - `weatherNow` / `reverseGeocode`: `API_KEY`, `WEATHER_API_URL` / `GEOCODE_API_URL`.
-   - Verify `aiGateway` in the CloudBase Console using `{"action": "envCheck"}`.
-5. **Create Cloud Database Collections**:
-   - Creator read/write: `user_states`, `wardrobe_items`, `outfit_records`, `ai_recommendation_records`, `travel_plans`.
-   - Admin / Cloud Function only: `weather_cache`, `transfer_posts`, `transfer_post_favorites`, `transfer_post_views`, `transfer_sync_records`, `transfer_post_reports`.
+   - Enable CloudBase in WeChat DevTools and set your `envId` in [miniprogram/envList.js](./miniprogram/envList.js) (or copy `cloudbaserc.json.example` for CloudBase CLI batch deployment).
+2. **Choose Transparent Processing Mode**:
+   - Mode A: deploy **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** (`v1.0.x`) and note its HTTPS origin & `RELAY_SIGNING_SECRET`.
+   - Mode B: set `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope` and configure `ALIYUN_*` env vars directly in `aiGateway`.
+3. **Deploy All 11 Cloud Functions**:
+   - Upload and deploy all 11 functions under `cloudfunctions/` (`initCloudDb`, `aiGateway`, `wardrobeMatting_Worker`, `aiClothParse`, `aiMatchOutfit`, `aiWeatherRecommendationCheck`, `aiTravelPackingList`, `weatherNow`, `reverseGeocode`, `transfer`, `authLogin`).
+   - Raise AI function timeouts to `60s` and deploy the timer trigger for `wardrobeMatting_Worker`.
+4. **Set Environment Variables** (template in [config/ai.env.example](./config/ai.env.example)):
+   - Verify `aiGateway` via `{"action": "envCheck"}`. Keyless Open-Meteo weather fallback is supported in `weatherNow` via `WEATHER_PROVIDER=open-meteo`.
+5. **Initialize All 11 Cloud Database Collections**:
+   - Invoke `initCloudDb` once to idempotently create all 11 collections, then apply recommended permissions (see [docs/deployment-checklist.md](./docs/deployment-checklist.md)).
 
 Hit **Compile** in WeChat DevTools and enjoy your own private AI wardrobe manager!
 
-### 🧪 Local Regression Tests
+### 🧪 Local Verification & Regression Tests
 
 Requires Node.js 18+.
 
 ```bash
 npm run setup        # install cloud-function dependencies needed by tests (pngjs, etc.)
-npm test             # run all regression tests (offline, no API keys required)
-npm run lint         # syntax smoke check
-npm run check:public # public-repo sanitization guard (blocks leaked AppIDs, env IDs, secrets)
+npm run verify:all   # runs public sanitization guard + doctor + theme WCAG check + smoke check + 74 offline test suites
 ```
 
 ### 🔒 Privacy & Third-Party Services
