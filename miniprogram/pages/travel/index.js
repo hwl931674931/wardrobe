@@ -3,11 +3,17 @@ const cloud = require("../../utils/cloud");
 const { travelPlan, defaultState, defaultCloudImages } = require("../../utils/data");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const { computeTripDays } = require("../../utils/travel-packer");
+const {
+  DEFAULT_REGION,
+  formatDateLabel,
+  isCountyLevelName,
+  getDestinationName
+} = require("../../utils/region-helper");
 
 const FORECAST_DAY_LIMIT = 7;
 const PICKER_MAX_DATE = "2099-12-31";
 const TRAVEL_PLAN_REFRESH_TTL_MS = 3 * 60 * 1000;
-const DEFAULT_REGION = ["上海市", "上海市", "黄浦区"];
 const OUTFIT_IMAGES = {
   hot: defaultCloudImages.mintSuitSet,
   warm: defaultCloudImages.blackVelvetDress,
@@ -59,55 +65,8 @@ function getForecastHorizonEnd() {
   return addDays(getTodayString(), FORECAST_DAY_LIMIT - 1);
 }
 
-function formatDateLabel(dateString) {
-  const current = toDate(dateString);
-  if (Number.isNaN(current.getTime())) {
-    return dateString;
-  }
-
-  return `${padNumber(current.getMonth() + 1)}.${padNumber(current.getDate())}`;
-}
-
 function getTripDayCount(startDate, endDate) {
-  const start = toDate(startDate);
-  const end = toDate(endDate);
-
-  if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
-    return 1;
-  }
-
-  const diff = Math.round((end.getTime() - start.getTime()) / (24 * 60 * 60 * 1000));
-  return Math.max(diff + 1, 1);
-}
-
-function isCountyLevelName(name) {
-  const text = String(name || "").trim();
-  if (!text || text === "市辖区") {
-    return false;
-  }
-
-  if (/区$/.test(text) && !/林区$/.test(text)) {
-    return false;
-  }
-
-  return /(县|自治县|旗|自治旗|林区|特区|市)$/.test(text);
-}
-
-function getDestinationName(region) {
-  const values = Array.isArray(region) ? region : [];
-  const province = String(values[0] || DEFAULT_REGION[0]).trim() || DEFAULT_REGION[0];
-  const city = String(values[1] || province).trim() || province;
-  const district = String(values[2] || "").trim();
-
-  if (isCountyLevelName(district)) {
-    return district;
-  }
-
-  if (city === "市辖区" || city === "直辖县级行政区划") {
-    return province;
-  }
-
-  return city;
+  return computeTripDays(startDate, endDate);
 }
 
 function createEmptyTripForm() {
