@@ -5,7 +5,20 @@ const DEFAULT_STORAGE_LIMIT_BYTES = 8 * 1024 * 1024; // Leave 2MB safety buffer 
 
 function estimateUtf8Bytes(value) {
   const text = typeof value === "string" ? value : JSON.stringify(value === undefined ? "" : value);
-  return Buffer.byteLength(text, "utf8");
+  if (typeof Buffer !== "undefined" && typeof Buffer.byteLength === "function") {
+    return Buffer.byteLength(text, "utf8");
+  }
+  let bytes = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const code = text.charCodeAt(i);
+    if (code < 0x80) bytes += 1;
+    else if (code < 0x800) bytes += 2;
+    else if (code >= 0xd800 && code <= 0xdbff && i + 1 < text.length) {
+      bytes += 4;
+      i += 1;
+    } else bytes += 3;
+  }
+  return bytes;
 }
 
 function planLruEvictions(entries, maxBytes) {
