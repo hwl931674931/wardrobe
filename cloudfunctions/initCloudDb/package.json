@@ -1,0 +1,9 @@
+{
+  "name": "initCloudDb",
+  "version": "1.0.0",
+  "description": "Idempotent CloudBase database collection initializer for AI Wardrobe",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
