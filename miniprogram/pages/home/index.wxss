@@ -122,9 +122,9 @@
   width: 88rpx;
   height: 88rpx;
   border-radius: 28rpx;
-  background: rgba(255, 255, 255, 0.54);
-  box-shadow: inset 0 0 0 1rpx rgba(255, 255, 255, 0.66);
-  color: #74575b;
+  background: var(--bg-card, rgba(255, 255, 255, 0.54));
+  box-shadow: inset 0 0 0 1rpx var(--border-color, rgba(255, 255, 255, 0.66));
+  color: var(--accent, #74575b);
   font-size: 30rpx;
   font-weight: 700;
   display: flex;
@@ -147,7 +147,7 @@
   margin-bottom: 12rpx;
   font-size: 34rpx;
   font-weight: 700;
-  color: #3b2f2d;
+  color: var(--text-primary, #3b2f2d);
 }
 
 .scene-scroll,
@@ -177,7 +177,7 @@
   height: 780rpx;
   border-radius: 30rpx;
   overflow: hidden;
-  background: radial-gradient(circle at top, #f5ede9 0%, #ece1dc 100%);
+  background: radial-gradient(circle at top, var(--bg-card-soft, #f5ede9) 0%, var(--bg-pill-active, #ece1dc) 100%);
 }
 
 .hero-slot {
