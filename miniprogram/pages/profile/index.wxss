@@ -383,7 +383,61 @@
 }
 
 .preference-sheet-option-mark {
-  color: #74575b;
+  color: var(--accent, #74575b);
   font-size: 22rpx;
   font-weight: 700;
+}
+
+.diagnostics-sheet {
+  max-width: 640rpx;
+  background: var(--bg-card, #ffffff);
+}
+
+.diagnostics-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.diagnostics-badge {
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft, rgba(116, 87, 91, 0.12));
+  color: var(--accent, #74575b);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.diagnostics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.diagnostics-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 16rpx;
+  background: var(--bg-card-soft, #f4ece6);
+}
+
+.diagnostics-label {
+  color: var(--text-secondary, #968379);
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.diagnostics-value {
+  color: var(--text-primary, #57453c);
+  font-size: 24rpx;
+  font-weight: 600;
+  text-align: right;
+}
+
+.diagnostics-value-warn {
+  opacity: 0.78;
 }

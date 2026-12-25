@@ -8,9 +8,13 @@ const {
 } = require("../../utils/data");
 const { shouldShowStep, advanceStep, skipOnboarding } = require("../../utils/onboarding");
 const { exportWardrobeJson, exportWardrobeCsv } = require("../../utils/wardrobe-export");
+const { mergeImportedWardrobeBackup } = require("../../utils/wardrobe-backup-merge");
+const { buildProfileDiagnostics } = require("../../utils/profile-diagnostics");
+const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
   listThemes,
+  getActiveTheme,
   setActiveThemeId,
   applyThemeToPage
 } = require("../../utils/theme");
@@ -378,7 +382,9 @@ Page({
     themeStyle: "",
     isDarkTheme: false,
     allowThemeSwitch: ALLOW_RUNTIME_THEME_SWITCH,
-    themeOptions: listThemes()
+    themeOptions: listThemes(),
+    showDiagnosticsSheet: false,
+    diagnosticsReport: { summaryBadge: "", rows: [] }
   },
 
   onShow() {
@@ -402,9 +408,18 @@ Page({
     const state = app.getState ? app.getState() : {};
     const items = Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [];
     wx.showActionSheet({
-      itemList: ["复制 JSON 备份（含完整结构）", "复制 CSV 表格（Excel 兼容）"],
+      itemList: [
+        "复制 JSON 备份（含完整结构）",
+        "复制 CSV 表格（Excel 兼容）",
+        "从剪贴板恢复 JSON 备份（去重合并）"
+      ],
       success: (res) => {
-        const isCsv = res && res.tapIndex === 1;
+        const idx = res && res.tapIndex;
+        if (idx === 2) {
+          this.handleImportBackupFromClipboard();
+          return;
+        }
+        const isCsv = idx === 1;
         const payload = isCsv ? exportWardrobeCsv(items) : exportWardrobeJson(items);
         wx.setClipboardData({
           data: payload,
@@ -418,6 +433,66 @@ Page({
       }
     });
   },
+
+  handleImportBackupFromClipboard() {
+    if (typeof wx.getClipboardData !== "function") {
+      wx.showToast({ title: "当前环境不支持读取剪贴板", icon: "none" });
+      return;
+    }
+    wx.getClipboardData({
+      success: (clip) => {
+        const raw = String((clip && clip.data) || "").trim();
+        const state = app.getState ? app.getState() : {};
+        const existing = Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [];
+        const result = mergeImportedWardrobeBackup(existing, raw);
+        if (!result.ok) {
+          wx.showToast({ title: "剪贴板不是有效的衣橱 JSON 备份", icon: "none" });
+          return;
+        }
+        if (result.addedCount === 0) {
+          wx.showToast({ title: `无需导入（已跳过 ${result.skippedCount} 件重复单品）`, icon: "none" });
+          return;
+        }
+        wx.showModal({
+          title: "确认恢复备份",
+          content: `检测到 ${result.addedCount} 件新单品（跳过 ${result.skippedCount} 件已有单品），是否安全合并到当前衣橱？`,
+          confirmText: "合并恢复",
+          success: async (modalRes) => {
+            if (!modalRes || !modalRes.confirm) return;
+            await app.updateState({ wardrobeItems: result.mergedItems }, { sync: false });
+            this.syncPage();
+            wx.showToast({ title: `已恢复 ${result.addedCount} 件单品`, icon: "none" });
+          }
+        });
+      },
+      fail: () => {
+        wx.showToast({ title: "未能读取剪贴板内容", icon: "none" });
+      }
+    });
+  },
+
+  onOpenDiagnosticsTap() {
+    const state = app.getState ? app.getState() : {};
+    const authState = (state && state.auth) || defaultState.auth;
+    const report = buildProfileDiagnostics({
+      cloudReady: Boolean(app && app.globalData && app.globalData.cloudReady),
+      isLoggedIn: Boolean(authState && authState.isLoggedIn),
+      theme: getActiveTheme(),
+      storageUsage: inspectLocalStorageUsage(),
+      wardrobeItems: Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [],
+      outfitRecords: Array.isArray(state && state.outfitRecords) ? state.outfitRecords : []
+    });
+    this.setData({
+      showDiagnosticsSheet: true,
+      diagnosticsReport: report
+    });
+  },
+
+  onCloseDiagnosticsSheet() {
+    this.setData({ showDiagnosticsSheet: false });
+  },
+
+  onDiagnosticsPanelTap() {},
 
   onSelectTheme(event) {
     const nextId = event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.themeId;

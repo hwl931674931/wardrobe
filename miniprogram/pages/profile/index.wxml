@@ -77,7 +77,8 @@
     </view>
   </view>
 
-  <button class="secondary-btn profile-action-btn" bindtap="onExportWardrobeTap">导出衣橱备份</button>
+  <button class="secondary-btn profile-action-btn" bindtap="onExportWardrobeTap">衣橱备份与恢复</button>
+  <button class="secondary-btn profile-action-btn" bindtap="onOpenDiagnosticsTap">系统与存储自检</button>
   <button class="secondary-btn profile-action-btn" open-type="feedback">问题反馈</button>
   <button wx:if="{{isLoggedIn}}" class="secondary-btn profile-action-btn" bindtap="onLogoutTap">退出登录</button>
 
@@ -173,6 +174,24 @@
       </view>
       <view class="login-actions measure-actions">
         <button class="secondary-btn login-action" bindtap="onPreferenceSheetClose">取消</button>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showDiagnosticsSheet}}" class="login-mask" bindtap="onCloseDiagnosticsSheet">
+    <view class="login-sheet diagnostics-sheet" catchtap="onDiagnosticsPanelTap">
+      <view class="diagnostics-head">
+        <view class="login-title">系统与存储自检</view>
+        <view class="diagnostics-badge">{{diagnosticsReport.summaryBadge}}</view>
+      </view>
+      <view class="diagnostics-list">
+        <view wx:for="{{diagnosticsReport.rows}}" wx:key="label" class="diagnostics-row">
+          <view class="diagnostics-label">{{item.label}}</view>
+          <view class="diagnostics-value {{item.ok ? 'diagnostics-value-ok' : 'diagnostics-value-warn'}}">{{item.value}}</view>
+        </view>
+      </view>
+      <view class="login-actions measure-actions">
+        <button class="primary-btn login-action" bindtap="onCloseDiagnosticsSheet">关闭</button>
       </view>
     </view>
   </view>
