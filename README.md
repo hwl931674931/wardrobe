@@ -31,6 +31,21 @@
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="./docs/screenshots/home.png" width="160" alt="今日穿搭" /> | <img src="./docs/screenshots/wardrobe.png" width="160" alt="我的衣橱" /> | <img src="./docs/screenshots/travel.png" width="160" alt="旅行规划" /> | <img src="./docs/screenshots/inspiration.png" width="160" alt="穿搭灵感" /> | <img src="./docs/screenshots/profile.png" width="160" alt="个人中心" /> |
 
+### 🎨 5 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
+
+内置 5 套完整视觉皮肤令牌（位于 `miniprogram/themes/`）：
+
+| 皮肤 ID | 名称 | 风格描述 |
+| :--- | :--- | :--- |
+| `cream` | **法式奶油**（默认） | 温润米白 + 燕麦棕 |
+| `sage` | **森系鼠尾草** | 清透灰绿 + 苔藓墨绿 |
+| `obsidian` | **极简暗夜**（Dark Mode） | 深炭黑 + 香槟暖金 |
+| `sakura` | **柔雾樱花** | 浅粉白 + 干枯玫瑰粉 |
+| `denim` | **海盐丹宁** | 冷调浅蓝灰 + 靛青牛仔蓝 |
+
+- **部署期锁定默认皮肤**：只需在 [miniprogram/config/theme.js](./miniprogram/config/theme.js) 修改 `DEFAULT_THEME`（如改为 `"sage"` 或 `"obsidian"`）即可直接编译部署为该风格。
+- **应用内切换**：用户也可在小程序「个人中心 → 外观皮肤」随时点击色卡切换并持久化。
+
 ### ✨ 为什么选择这套方案？
 
 - **微信云开发开箱即用**：基于微信小程序原生开发 + 微信云开发（云函数 / 云数据库 / 云存储），按步骤部署云函数并填好环境变量，即可拥有独立可控的私人 AI 衣橱，所有数据归自己所有。
