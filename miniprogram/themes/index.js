@@ -3,9 +3,12 @@ const sage = require("./sage");
 const obsidian = require("./obsidian");
 const sakura = require("./sakura");
 const denim = require("./denim");
+const lavender = require("./lavender");
+const caramel = require("./caramel");
+const mono = require("./mono");
 const { DEFAULT_THEME } = require("../config/theme");
 
-const THEME_LIST = [cream, sage, obsidian, sakura, denim];
+const THEME_LIST = [cream, sage, obsidian, sakura, denim, lavender, caramel, mono];
 
 const THEME_MAP = THEME_LIST.reduce((acc, item) => {
   acc[item.id] = item;
