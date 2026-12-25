@@ -53,6 +53,10 @@
   ```
 - **应用内切换**：用户也可在小程序「个人中心 → 外观皮肤」随时点击色卡切换并持久化。
 
+| 森系鼠尾草 (`sage`) | 极简暗夜 (`obsidian`) | 柔雾樱花 (`sakura`) | 海盐丹宁 (`denim`) | 8 套皮肤切换器 |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="./docs/screenshots/themes/theme-sage.png" width="150" alt="森系鼠尾草" /> | <img src="./docs/screenshots/themes/theme-obsidian.png" width="150" alt="极简暗夜" /> | <img src="./docs/screenshots/themes/theme-sakura.png" width="150" alt="柔雾樱花" /> | <img src="./docs/screenshots/themes/theme-denim.png" width="150" alt="海盐丹宁" /> | <img src="./docs/screenshots/themes/profile-themes.png" width="150" alt="8 套皮肤切换器" /> |
+
 ### ✨ 为什么选择这套方案？
 
 - **微信云开发开箱即用**：基于微信小程序原生开发 + 微信云开发（云函数 / 云数据库 / 云存储），按步骤部署云函数并填好环境变量，即可拥有独立可控的私人 AI 衣橱，所有数据归自己所有。
