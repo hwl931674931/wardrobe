@@ -7,6 +7,12 @@ const {
 } = require("../../utils/data");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const {
+  buildFavoriteMap,
+  mergeFavoriteIds,
+  normalizeTransferPost: normalizeTransferPostBase,
+  buildFeedColumns
+} = require("../../utils/feed-layout");
 
 const DEMO_WARDROBE_ITEM_IDS = seedWardrobeItems.reduce((result, item) => {
   result[item.id] = true;
@@ -99,72 +105,8 @@ function normalizeTextArray(value) {
     .filter(Boolean);
 }
 
-function buildFavoriteMap(favorites) {
-  const favoriteMap = {};
-  (favorites || []).forEach((id) => {
-    favoriteMap[id] = true;
-  });
-  return favoriteMap;
-}
-
-function mergeFavoriteIds(left, right) {
-  const result = [];
-  const seen = {};
-  []
-    .concat(Array.isArray(left) ? left : [])
-    .concat(Array.isArray(right) ? right : [])
-    .map((id) => String(id || "").trim())
-    .filter(Boolean)
-    .forEach((id) => {
-      if (!seen[id]) {
-        seen[id] = true;
-        result.push(id);
-      }
-    });
-  return result;
-}
-
 function normalizeTransferPost(post = {}) {
-  const id = String(post.id || post._id || "").trim();
-  return {
-    id,
-    title: String(post.title || "穿搭分享").trim(),
-    image: String(post.image || defaultCloudImages.freshOfficeLook).trim(),
-    author: String(post.author || post.ownerNickname || "衣橱用户").trim(),
-    ownerAvatar: String(post.ownerAvatar || "").trim(),
-    isOwner: !!post.isOwner,
-    caption: String(post.caption || post.transferNote || "这套穿搭欢迎「跟着穿」到你的衣橱。").trim(),
-    sceneLabel: String(post.sceneLabel || "").trim(),
-    outfitItemIds: Array.isArray(post.outfitItemIds) ? post.outfitItemIds : [],
-    outfitItems: Array.isArray(post.outfitItems) ? post.outfitItems : [],
-    category: String(post.category || "tops").trim(),
-    tags: Array.isArray(post.tags) ? post.tags : ["outfit", post.category].filter(Boolean),
-    viewCount: Number(post.viewCount || 0),
-    likeCount: Number(post.likeCount !== undefined ? post.likeCount : post.favoriteCount || 0),
-    followCount: Number(post.followCount !== undefined ? post.followCount : post.syncCount || 0),
-    status: String(post.status || "published").trim(),
-    accent: post.accent || "outfit",
-    createdAt: String(post.createdAt || post.publishedAt || post.updatedAt || "").trim(),
-    updatedAt: String(post.updatedAt || "").trim()
-  };
-}
-
-function buildFeedColumns(cards) {
-  const leftColumn = [];
-  const rightColumn = [];
-
-  (cards || []).forEach((item, index) => {
-    if (index % 2 === 0) {
-      leftColumn.push(item);
-    } else {
-      rightColumn.push(item);
-    }
-  });
-
-  return {
-    leftColumn,
-    rightColumn
-  };
+  return normalizeTransferPostBase(post, defaultCloudImages.freshOfficeLook);
 }
 
 function getTransferFavoriteIds(state) {
