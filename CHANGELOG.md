@@ -2,6 +2,14 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v0.2.0] - 2026-12-25
+
+### Added
+- **免 `wardrobe-api` 阿里云直连纯云函数模式**（`WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope`）：支持 `X-DashScope-Async: enable` 异步提交、轮询、纯 JS 边界泛洪白底抠透明与转存，每步严格控制在 60s 内。
+- **8 套多风格皮肤主题系统**（`cream` / `sage` / `obsidian` / `sakura` / `denim` / `lavender` / `caramel` / `mono`）：全站 8 个页面与自定义 TabBar 接入 CSS 变量，支持 `npm run theme:set -- <id>` 部署期切换及「个人中心 → 外观皮肤」实时换肤，并通过 WCAG AA 对比度单测。
+- **零门槛部署工具**：`weatherNow` 新增免费免 Key 的 `open-meteo` 天气兜底；新增 `initCloudDb` 云函数一键幂等创建全部 11 个云数据库集合。
+- README 新增微信小程序「饭饭ootd」扫码体验区。
+
 ## [v0.1.0] - 2026-12-24
 
 首次公开发布。

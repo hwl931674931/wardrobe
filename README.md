@@ -31,9 +31,9 @@
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="./docs/screenshots/home.png" width="160" alt="今日穿搭" /> | <img src="./docs/screenshots/wardrobe.png" width="160" alt="我的衣橱" /> | <img src="./docs/screenshots/travel.png" width="160" alt="旅行规划" /> | <img src="./docs/screenshots/inspiration.png" width="160" alt="穿搭灵感" /> | <img src="./docs/screenshots/profile.png" width="160" alt="个人中心" /> |
 
-### 🎨 5 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
+### 🎨 8 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
 
-内置 5 套完整视觉皮肤令牌（位于 `miniprogram/themes/`）：
+内置 8 套通过 WCAG AA 对比度单测验证的完整视觉皮肤令牌（位于 `miniprogram/themes/`）：
 
 | 皮肤 ID | 名称 | 风格描述 |
 | :--- | :--- | :--- |
@@ -42,8 +42,15 @@
 | `obsidian` | **极简暗夜**（Dark Mode） | 深炭黑 + 香槟暖金 |
 | `sakura` | **柔雾樱花** | 浅粉白 + 干枯玫瑰粉 |
 | `denim` | **海盐丹宁** | 冷调浅蓝灰 + 靛青牛仔蓝 |
+| `lavender` | **莫兰迪紫** | 雾感灰紫 + 奶雾白 |
+| `caramel` | **焦糖拿铁** | 暖烘焦糖棕 + 奶泡杏 |
+| `mono` | **极简黑白** | 高对比纯白 + 炭墨黑 |
 
-- **部署期锁定默认皮肤**：只需在 [miniprogram/config/theme.js](./miniprogram/config/theme.js) 修改 `DEFAULT_THEME`（如改为 `"sage"` 或 `"obsidian"`）即可直接编译部署为该风格。
+- **部署期 1 条命令切换默认皮肤**（也支持 `--lock` 锁定皮肤隐藏运行时切换）：
+  ```bash
+  npm run theme:list           # 查看全部 8 套皮肤
+  npm run theme:set -- sage    # 设为默认皮肤（自动更新 miniprogram/config/theme.js）
+  ```
 - **应用内切换**：用户也可在小程序「个人中心 → 外观皮肤」随时点击色卡切换并持久化。
 
 ### ✨ 为什么选择这套方案？
