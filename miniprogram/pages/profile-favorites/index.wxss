@@ -9,7 +9,7 @@
   width: 156rpx;
   height: 196rpx;
   border-radius: 26rpx;
-  background: #efe2dc;
+  background: var(--bg-card-soft, #efe2dc);
   flex-shrink: 0;
 }
 
@@ -25,14 +25,14 @@
 }
 
 .favorite-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 30rpx;
   font-weight: 700;
   line-height: 1.4;
 }
 
 .favorite-kind {
-  color: #8d7d77;
+  color: var(--text-secondary, #8d7d77);
   font-size: 22rpx;
 }
 
@@ -46,8 +46,8 @@
 .favorite-tag {
   padding: 8rpx 16rpx;
   border-radius: 999rpx;
-  background: #f2e9e4;
-  color: #705c58;
+  background: var(--bg-card-soft, #f2e9e4);
+  color: var(--text-secondary, #705c58);
   font-size: 20rpx;
   line-height: 1.2;
 }
@@ -56,8 +56,8 @@
   min-width: 88rpx;
   padding: 12rpx 18rpx;
   border-radius: 999rpx;
-  background: #ece1dc;
-  color: #5a4744;
+  background: var(--bg-pill-active, #ece1dc);
+  color: var(--text-primary, #5a4744);
   font-size: 22rpx;
   font-weight: 700;
   text-align: center;
@@ -69,7 +69,7 @@
 }
 
 .empty-title {
-  color: #4e403d;
+  color: var(--text-primary, #4e403d);
   font-size: 30rpx;
   font-weight: 700;
   margin-bottom: 10rpx;

@@ -1,4 +1,4 @@
-<view class="page-shell favorite-page">
+<view class="page-shell favorite-page" style="{{themeStyle}}">
   <view class="topbar profile-subpage-topbar">
     <view>
       <view class="topbar-subtitle"></view>
