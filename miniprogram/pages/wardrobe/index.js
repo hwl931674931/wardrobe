@@ -14,6 +14,7 @@ const {
 } = require("../../utils/ai-stage");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { calculateCpw } = require("../../utils/cpw");
+const { validateUploadImageMeta } = require("../../utils/image-guard");
 const {
   matchSearchKeyword,
   matchStatusTag
@@ -2044,7 +2045,30 @@ Page({
       return;
     }
 
-    const tempFiles = mediaResult.tempFiles || [];
+    const rawTempFiles = mediaResult.tempFiles || [];
+    if (!rawTempFiles.length) {
+      return;
+    }
+
+    const rejectedReasons = [];
+    const tempFiles = rawTempFiles.filter((file) => {
+      const check = validateUploadImageMeta({
+        path: file.tempFilePath || file.filePath || "",
+        size: file.size || 0
+      });
+      if (!check.ok) {
+        rejectedReasons.push(check.message || "图片格式或大小不符合要求");
+        return false;
+      }
+      return true;
+    });
+
+    if (rejectedReasons.length) {
+      wx.showToast({
+        title: rejectedReasons[0],
+        icon: "none"
+      });
+    }
     if (!tempFiles.length) {
       return;
     }
