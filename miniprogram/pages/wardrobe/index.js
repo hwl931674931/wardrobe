@@ -15,6 +15,10 @@ const {
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { calculateCpw } = require("../../utils/cpw");
 const {
+  matchSearchKeyword,
+  matchStatusTag
+} = require("../../utils/wardrobe-item-helpers");
+const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
   ONE_PIECE_DRESS_KEYWORDS,
@@ -488,28 +492,6 @@ function formatCpwText(item) {
   return `¥${Number.isInteger(cpw) ? cpw : cpw.toFixed(1)}/次`;
 }
 
-function matchSearchKeyword(item, keyword) {
-  const query = String(keyword || "").trim().toLowerCase();
-  if (!query) {
-    return true;
-  }
-
-  const haystack = [
-    item.title,
-    item.brand,
-    item.subCategory,
-    item.displaySubCategory,
-    item.material,
-    item.description,
-    (item.colors || []).join(" "),
-    (item.styles || []).join(" "),
-    (item.season || []).join(" ")
-  ]
-    .join(" ")
-    .toLowerCase();
-  return haystack.indexOf(query) >= 0;
-}
-
 function buildWardrobeDiagnosis(items, favoriteMap) {
   const list = Array.isArray(items) ? items : [];
   const totalCount = list.length;
@@ -591,30 +573,6 @@ function buildWardrobeDiagnosis(items, favoriteMap) {
     bestValueItem,
     tips
   };
-}
-
-function matchStatusTag(item, tagId, favoriteMap) {
-  if (!tagId) {
-    return true;
-  }
-
-  if (tagId === "favorite") {
-    return isFavoriteItem(item.id, favoriteMap);
-  }
-
-  if (tagId === "frequent") {
-    return (parseInt(item.wearCount, 10) || 0) >= 3;
-  }
-
-  if (tagId === "idle") {
-    return !!item.isIdle;
-  }
-
-  if (tagId === "unworn") {
-    return (parseInt(item.wearCount, 10) || 0) === 0;
-  }
-
-  return true;
 }
 
 function sortWardrobeItems(items, sortKey, favoriteMap) {
