@@ -9,6 +9,8 @@
 //   "lavender" — 莫兰迪紫（雾感灰紫 + 奶雾白）
 //   "caramel"  — 焦糖拿铁（暖烘焦糖棕 + 奶泡杏）
 //   "mono"     — 极简黑白（高对比纯白 + 炭墨黑）
+//   "slate"    — 莫兰迪蓝灰（北欧冷调蓝灰 + 石墨深灰）
+//   "matcha"   — 抹茶拿铁（日式淡抹茶 + 烘焙焙茶棕）
 
 const DEFAULT_THEME = "cream";
 const ALLOW_RUNTIME_THEME_SWITCH = true;
