@@ -31,9 +31,9 @@
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="./docs/screenshots/home.png" width="160" alt="今日穿搭" /> | <img src="./docs/screenshots/wardrobe.png" width="160" alt="我的衣橱" /> | <img src="./docs/screenshots/travel.png" width="160" alt="旅行规划" /> | <img src="./docs/screenshots/inspiration.png" width="160" alt="穿搭灵感" /> | <img src="./docs/screenshots/profile.png" width="160" alt="个人中心" /> |
 
-### 🎨 8 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
+### 🎨 10 套内置皮肤（部署期 1 行选择 + 个人中心实时切换）
 
-内置 8 套通过 WCAG AA 对比度单测验证的完整视觉皮肤令牌（位于 `miniprogram/themes/`）：
+内置 10 套通过 WCAG AA 对比度单测验证的完整视觉皮肤令牌（位于 `miniprogram/themes/`，自定义指南见 [docs/skin-authoring.md](./docs/skin-authoring.md)）：
 
 | 皮肤 ID | 名称 | 风格描述 |
 | :--- | :--- | :--- |
@@ -45,6 +45,8 @@
 | `lavender` | **莫兰迪紫** | 雾感灰紫 + 奶雾白 |
 | `caramel` | **焦糖拿铁** | 暖烘焦糖棕 + 奶泡杏 |
 | `mono` | **极简黑白** | 高对比纯白 + 炭墨黑 |
+| `slate` | **莫兰迪蓝灰** | 北欧冷调雾霾蓝灰 + 石墨深灰 |
+| `matcha` | **抹茶拿铁** | 日式淡抹茶绿 + 烘焙焙茶深棕 |
 
 - **部署期 1 条命令切换默认皮肤**（也支持 `--lock` 锁定皮肤隐藏运行时切换）：
   ```bash
