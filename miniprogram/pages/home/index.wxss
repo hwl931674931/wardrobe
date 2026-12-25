@@ -605,3 +605,21 @@
 .outfit-picker-actions .primary-btn {
   flex: 1;
 }
+
+.hero-score-badge {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  z-index: 7;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: var(--bg-pill, rgba(255, 255, 255, 0.92));
+  border: 1rpx solid var(--border-color, rgba(116, 87, 91, 0.14));
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.hero-score-badge-text {
+  color: var(--text-primary, #57453c);
+  font-size: 22rpx;
+  font-weight: 600;
+}

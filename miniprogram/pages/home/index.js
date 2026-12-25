@@ -11,6 +11,7 @@ const { padNumber, getTodayString } = require("../../utils/date-helper");
 const { buildOutfitShareCard } = require("../../utils/share-card");
 const { getWeatherIconSvg, formatWeatherTemperature: formatWeatherTemperatureBase } = require("../../utils/weather-icons");
 const { getHeroSlotZIndex, buildHeroSlotStyle, buildHeroBadgeStyle } = require("../../utils/hero-style");
+const { buildOutfitScoreBadge } = require("../../utils/outfit-badge");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -1561,6 +1562,7 @@ Page({
     heroActionText: homeScenes.commute.cta,
     heroActionDisabled: false,
     heroSelectedLook: homeScenes.commute.lookName,
+    outfitScoreBadge: { visible: false, score: 0, colorLabel: "", text: "" },
     showHeroTopSlot: false,
     heroTopSlot: buildHeroSlotViewSafe("top", null),
     heroBottomSlot: buildHeroSlotViewSafe("bottom", null),
@@ -1598,8 +1600,12 @@ Page({
     ...buildWeatherViewState(homeScenes.commute, null)
   },
 
-  onLoad() {
+  onLoad(options) {
     showNativeShareMenu();
+    const sceneParam = options && options.scene ? decodeURIComponent(String(options.scene)).trim() : "";
+    if (sceneParam && HOME_SCENE_ORDER_IDS.indexOf(sceneParam) >= 0 && homeScenes[sceneParam]) {
+      app.updateState({ scene: sceneParam }, { sync: false }).catch(() => {});
+    }
   },
 
   onShareAppMessage() {
@@ -2004,11 +2010,24 @@ Page({
       })
     );
 
+    const heroBundleItems = [
+      heroDisplayState.topItem,
+      heroDisplayState.bottomItem
+    ]
+      .concat(Array.isArray(heroDisplayState.extraItems) ? heroDisplayState.extraItems : [])
+      .filter(Boolean);
+    const outfitScoreBadge = buildOutfitScoreBadge(heroBundleItems, {
+      scene: selectedSceneId,
+      weather: this.weatherData,
+      sensitivity: state && state.preferences && state.preferences.tempSensitivity
+    });
+
     this.setData({
       selectedScene: selectedSceneId,
       currentScene: cachedScene,
       greetingName: getDisplayNickname(state),
       heroSelectedLook: cachedScene.lookName,
+      outfitScoreBadge,
       canEditHeroSlots: !!authState.isLoggedIn,
       showHeroAiTips,
       heroLookSource,

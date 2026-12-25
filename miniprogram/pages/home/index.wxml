@@ -187,6 +187,10 @@
         <view class="hero-canvas-hint-title">点击空白区域添加单品</view>
       </view>
 
+      <view wx:if="{{outfitScoreBadge && outfitScoreBadge.visible}}" class="hero-score-badge">
+        <text class="hero-score-badge-text">{{outfitScoreBadge.text}}</text>
+      </view>
+
       <view class="hero-copy">
         <image class="hero-copy-label-icon" src="/images/icons/home-ai-recommend.svg" mode="widthFix"></image>
         <view class="hero-copy-text">{{heroCopyText}}</view>
