@@ -6,6 +6,7 @@ const {
   wardrobeItems: seedWardrobeItems
 } = require("../../utils/data");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
+const { buildCommunityPostShareCard } = require("../../utils/share-card");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const {
   buildFavoriteMap,
@@ -256,6 +257,14 @@ Page({
   },
 
   onShareAppMessage() {
+    const activePost = this.data && this.data.detailPost;
+    if (activePost && activePost.id) {
+      return buildCommunityPostShareCard({
+        id: activePost.id,
+        title: activePost.title,
+        coverImage: activePost.image
+      });
+    }
     return getShareAppMessage("inspiration");
   },
 
