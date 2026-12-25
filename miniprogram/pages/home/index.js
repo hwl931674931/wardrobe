@@ -7,6 +7,8 @@ const { shouldShowStep, advanceStep, skipOnboarding, startOnboarding } = require
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { getGreetingMeta } = require("../../utils/greeting");
 const { buildLayerAdvice } = require("../../utils/weather-advice");
+const { padNumber, getTodayString } = require("../../utils/date-helper");
+const { buildOutfitShareCard } = require("../../utils/share-card");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -123,15 +125,6 @@ const HOME_TRANSFER_INSPIRATION_TTL_MS = 2 * 60 * 1000;
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
-}
-
-function padNumber(value) {
-  return value < 10 ? `0${value}` : `${value}`;
-}
-
-function getTodayString() {
-  const now = new Date();
-  return `${now.getFullYear()}-${padNumber(now.getMonth() + 1)}-${padNumber(now.getDate())}`;
 }
 
 function getStatusBarHeight() {
@@ -1747,6 +1740,14 @@ Page({
   },
 
   onShareAppMessage() {
+    const scene = this.data && this.data.currentScene;
+    if (scene && scene.label) {
+      return buildOutfitShareCard({
+        sceneId: this.data.selectedScene,
+        sceneName: scene.label,
+        title: `今日${scene.label}穿搭｜${this.data.heroSelectedLook || "私人 AI 衣橱"}`
+      });
+    }
     return getShareAppMessage("home");
   },
 
