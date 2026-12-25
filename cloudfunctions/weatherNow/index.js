@@ -644,12 +644,35 @@ function getQuerySource(event = {}, wxContext = {}) {
 }
 
 exports.main = async (event = {}) => {
+  const mode = getWeatherMode(event);
+  const weatherProvider = String(process.env.WEATHER_PROVIDER || "default").trim().toLowerCase();
+  if (weatherProvider === "open-meteo") {
+    const openMeteo = require("./providers/open-meteo");
+    const openMeteoUrl = openMeteo.buildOpenMeteoForecastUrl(
+      process.env.OPEN_METEO_BASE_URL,
+      event.latitude,
+      event.longitude,
+      mode === "forecast" ? 7 : 1
+    );
+    const cityLabel = normalizeWeatherCityName(event.city) || DEFAULT_CITY;
+    const cached = await getWeatherCache(mode, cityLabel);
+    if (cached) {
+      return Object.assign({}, cached, { cacheHit: true, cacheTtlMs: getWeatherCacheTtlMs() });
+    }
+    const rawPayload = await requestJson(openMeteoUrl);
+    const normalized =
+      mode === "forecast"
+        ? openMeteo.normalizeOpenMeteoForecast(rawPayload, cityLabel)
+        : openMeteo.normalizeOpenMeteoCurrent(rawPayload, cityLabel);
+    await saveWeatherCacheAliases(mode, cityLabel, normalized);
+    return Object.assign({}, normalized, { cacheHit: false, cacheTtlMs: getWeatherCacheTtlMs() });
+  }
+
   const apiKey = String(process.env.API_KEY || "").trim();
   if (!apiKey) {
     throw new Error("WEATHER_API_KEY_MISSING");
   }
 
-  const mode = getWeatherMode(event);
   const wxContext = cloud.getWXContext();
   const querySource = getQuerySource(event, wxContext);
   const rawQueryValue = String(event.city || event.ip || wxContext.CLIENTIP || DEFAULT_CITY).trim() || DEFAULT_CITY;
