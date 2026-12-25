@@ -1,6 +1,16 @@
 const { defaultState, travelPlan, normalizeDefaultImageRef } = require("./data");
 const { envId } = require("./env");
 const { formatUserMessage } = require("./error-catalog");
+const { INVALID_USER_STATE_KEYS } = require("./cloud-state-filter");
+const {
+  AI_RECOMMENDATION_RECORD_BATCH_LIMIT,
+  AI_RECOMMENDATION_SCENE_RECORD_LIMIT,
+  AI_RECOMMENDATION_RECORD_LIMIT,
+  normalizeAiRecommendationRecords,
+  limitAiRecommendationRecords,
+  sanitizeOutfitRecords
+} = require("./cloud-record-limiter");
+const { buildUploadLogEntry } = require("./cloud-log");
 
 const USER_STATE_COLLECTION = "user_states";
 const WARDROBE_ITEM_COLLECTION = "wardrobe_items";
@@ -35,44 +45,15 @@ const AVATAR_DIR = "user-avatars";
 const WARDROBE_DIR = "wardrobe-items";
 const WARDROBE_PREVIEW_RULE = "imageMogr2/thumbnail/720x720>/format/webp";
 const WARDROBE_QUERY_BATCH_SIZE = 20;
-const AI_RECOMMENDATION_RECORD_BATCH_LIMIT = 15;
-const AI_RECOMMENDATION_SCENE_RECORD_LIMIT = 4;
-const AI_RECOMMENDATION_RECORD_LIMIT =
-  AI_RECOMMENDATION_RECORD_BATCH_LIMIT * AI_RECOMMENDATION_SCENE_RECORD_LIMIT;
 const TEMP_URL_CACHE_TTL_MS = 30 * 60 * 1000;
 let db = null;
 let weatherCache = null;
 let weatherForecastCache = null;
 let tempUrlCache = {};
-const INVALID_USER_STATE_KEYS = [
-  "aiOutfitMatches",
-  "aiOutfitMeta",
-  "homeRecommendationMatches",
-  "homeRecommendationMeta",
-  "homeManualOutfitSelection",
-  "travelDay",
-  "importedTravelLook",
-  "pendingTravelLookImport",
-  "travelPlanTargetId",
-  "travelPlansCache",
-  "weatherCache",
-  "weatherForecastCache",
-  "weather_cache",
-  "weatherData",
-  "weatherForecast"
-];
 
 // 只接受固定阶段/结果和业务关联 ID，不输出路径、错误对象或模型内容。
 function logUpload(stage, status, itemId, startedAt = Date.now()) {
-  let hash = 2166136261;
-  const text = String(itemId || "pending");
-  for (let index = 0; index < text.length; index += 1) {
-    hash = Math.imul(hash ^ text.charCodeAt(index), 16777619) >>> 0;
-  }
-  console.log("[衣物上传]", JSON.stringify({
-    stage, status, item: `u-${hash.toString(16).padStart(8, "0")}`,
-    elapsedMs: Math.max(0, Date.now() - startedAt)
-  }));
+  console.log("[衣物上传]", JSON.stringify(buildUploadLogEntry(stage, status, itemId, startedAt)));
 }
 
 function resolveCloudInitEnv() {
@@ -169,93 +150,8 @@ function sanitizeWardrobeItems(items) {
     .filter((item) => item && item.id && !isDefaultWardrobeItem(item));
 }
 
-function normalizeAiRecommendationRecords(records) {
-  return (Array.isArray(records) ? records : [])
-    .filter((record) => record && typeof record === "object")
-    .map((record) => clone(record))
-    .sort(
-      (left, right) =>
-        getItemTimestamp((right && right.generatedAt) || "") - getItemTimestamp((left && left.generatedAt) || "")
-    );
-}
-
-function getAiRecommendationRecordBatchKey(record, index) {
-  return (
-    String((record && record.recommendationKey) || "").trim() ||
-    String((record && record.date) || "").trim() ||
-    String((record && record.generatedAt) || "").trim() ||
-    `record-${index}`
-  );
-}
-
-function getAiRecommendationRecordTimestamp(record) {
-  return (
-    getItemTimestamp(record && record.generatedAt) ||
-    getItemTimestamp(record && record.date) ||
-    0
-  );
-}
-
-function limitAiRecommendationRecords(records) {
-  const normalizedRecords = normalizeAiRecommendationRecords(records);
-  const batchMap = {};
-  const batches = [];
-
-  normalizedRecords.forEach((record, index) => {
-    const key = getAiRecommendationRecordBatchKey(record, index);
-    let batch = batchMap[key];
-    if (!batch) {
-      batch = {
-        key,
-        firstIndex: index,
-        timestamp: getAiRecommendationRecordTimestamp(record),
-        sceneMap: {},
-        records: []
-      };
-      batchMap[key] = batch;
-      batches.push(batch);
-    }
-
-    batch.timestamp = Math.max(batch.timestamp, getAiRecommendationRecordTimestamp(record));
-
-    const sceneId = String((record && record.sceneId) || "").trim();
-    if (sceneId && batch.sceneMap[sceneId]) {
-      return;
-    }
-    if (batch.records.length >= AI_RECOMMENDATION_SCENE_RECORD_LIMIT) {
-      return;
-    }
-
-    if (sceneId) {
-      batch.sceneMap[sceneId] = true;
-    }
-    batch.records.push(record);
-  });
-
-  return batches
-    .sort((left, right) => {
-      if (right.timestamp !== left.timestamp) {
-        return right.timestamp - left.timestamp;
-      }
-      return left.firstIndex - right.firstIndex;
-    })
-    .slice(0, AI_RECOMMENDATION_RECORD_BATCH_LIMIT)
-    .reduce((result, batch) => result.concat(batch.records), [])
-    .slice(0, AI_RECOMMENDATION_RECORD_LIMIT);
-}
-
 function sanitizeAiRecommendationRecords(records) {
   return limitAiRecommendationRecords(records);
-}
-
-function sanitizeOutfitRecords(records) {
-  return (Array.isArray(records) ? records : [])
-    .filter((record) => record && typeof record === "object")
-    .map((record) => clone(record))
-    .sort(
-      (left, right) =>
-        getItemTimestamp((right && right.savedAt) || "") - getItemTimestamp((left && left.savedAt) || "")
-    );
 }
 
 function sanitizeUserStatePayload(state, options = {}) {
