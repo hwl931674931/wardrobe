@@ -26,6 +26,8 @@ jobs:
         run: npm run check:public
       - name: Repo doctor check
         run: npm run doctor
+      - name: Theme token & WCAG check
+        run: npm run theme:check
       - name: Smoke check
         run: npm run lint
       - name: Regression tests
