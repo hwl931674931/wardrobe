@@ -5,6 +5,8 @@ const { createHomeRecommendationHelpers } = require("./recommendation-helpers");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { shouldShowStep, advanceStep, skipOnboarding, startOnboarding } = require("../../utils/onboarding");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const { getGreetingMeta } = require("../../utils/greeting");
+const { buildLayerAdvice } = require("../../utils/weather-advice");
 
 const DEFAULT_NICKNAME = "\u5fae\u4fe1\u7528\u6237";
 const DEFAULT_WEATHER = {
@@ -170,87 +172,6 @@ function getTouchDistance(touches) {
   const deltaX = Number(secondTouch.clientX || 0) - Number(firstTouch.clientX || 0);
   const deltaY = Number(secondTouch.clientY || 0) - Number(firstTouch.clientY || 0);
   return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-}
-
-function getGreetingMeta() {
-  const hour = new Date().getHours();
-
-  if (hour < 6) {
-    return {
-      greetingLabel: "\u591c\u6df1\u4e86\uff0c",
-      greetingMoment: "\u591c\u8272\u4f4e\u5f92",
-      greetingIcon: "\u263e",
-      greetingHint:
-        "\u82e5\u8fd8\u60f3\u4e3a\u4eca\u591c\u7559\u4e0b\u4e00\u5957\u642d\u914d\uff0c\u4e0d\u5982\u9009\u5f97\u8212\u5c55\u4e9b\uff0c\u4e5f\u4fdd\u7559\u4e00\u70b9\u4ece\u5bb9\u7684\u8d28\u611f\u3002"
-    };
-  }
-
-  if (hour < 9) {
-    return {
-      greetingLabel: "\u65e9\u5b89\uff0c",
-      greetingMoment: "\u6668\u5149\u6b63\u597d",
-      greetingIcon: "\u2600",
-      greetingHint:
-        "\u5148\u770b\u4e00\u773c\u5929\u6c14\uff0c\u518d\u9009\u4e00\u5957\u7b80\u6d01\u5f97\u4f53\u7684\u642d\u914d\uff0c\u8ba9\u4e00\u5929\u4ece\u5bb9\u5f00\u573a\u3002"
-    };
-  }
-
-  if (hour < 11) {
-    return {
-      greetingLabel: "\u4e0a\u5348\u597d\uff0c",
-      greetingMoment: "\u5149\u7ebf\u5f88\u67d4",
-      greetingIcon: "\u2600",
-      greetingHint:
-        "\u4eca\u5929\u7684\u884c\u7a0b\uff0c\u53ef\u4ee5\u4ece\u4e00\u5957\u6709\u5206\u5bf8\u611f\u7684\u7a7f\u642d\u5f00\u59cb\uff0c\u4f4e\u8c03\u4f46\u8db3\u591f\u51fa\u4f17\u3002"
-    };
-  }
-
-  if (hour < 14) {
-    return {
-      greetingLabel: "\u5348\u5b89\uff0c",
-      greetingMoment: "\u65e5\u8272\u660e\u4eae",
-      greetingIcon: "\u2726",
-      greetingHint:
-        "\u5c06\u8282\u594f\u653e\u7a33\uff0c\u9009\u4e00\u5957\u8f7b\u76c8\u5229\u843d\u7684\u642d\u914d\uff0c\u6574\u4e2a\u4e2d\u5348\u90fd\u4f1a\u663e\u5f97\u66f4\u4ece\u5bb9\u3002"
-    };
-  }
-
-  if (hour < 17) {
-    return {
-      greetingLabel: "\u4e0b\u5348\u597d\uff0c",
-      greetingMoment: "\u5149\u5f71\u6d41\u8f6c",
-      greetingIcon: "\u2726",
-      greetingHint:
-        "\u4e0b\u534a\u5929\u4e5f\u503c\u5f97\u4fdd\u6301\u7cbe\u81f4\uff0c\u4e00\u5957\u6709\u8d28\u611f\u7684\u642d\u914d\uff0c\u4f1a\u8ba9\u4f60\u7684\u6c14\u573a\u66f4\u7a33\u5b9a\u3002"
-    };
-  }
-
-  if (hour < 19) {
-    return {
-      greetingLabel: "\u508d\u665a\u597d\uff0c",
-      greetingMoment: "\u5915\u8272\u6b63\u6d53",
-      greetingIcon: "\u2600",
-      greetingHint:
-        "\u82e5\u7a0d\u540e\u8fd8\u8981\u51fa\u95e8\uff0c\u4e0d\u5982\u9009\u4e00\u5957\u66f4\u6709\u6c1b\u56f4\u611f\u7684\u642d\u914d\uff0c\u8ba9\u4eca\u5929\u7684\u6536\u5c3e\u4e5f\u8db3\u591f\u7cbe\u81f4\u3002"
-    };
-  }
-
-  if (hour < 23) {
-    return {
-      greetingLabel: "\u665a\u4e0a\u597d\uff0c",
-      greetingMoment: "\u591c\u8272\u6e10\u6df1",
-      greetingIcon: "\u263e",
-      greetingHint:
-        "\u6536\u8d77\u767d\u5929\u7684\u5fd9\u788c\uff0c\u6362\u4e0a\u4e00\u5957\u677e\u5f1b\u5374\u4e0d\u5931\u8d28\u611f\u7684\u642d\u914d\uff0c\u8ba9\u72b6\u6001\u81ea\u7136\u6162\u4e0b\u6765\u3002"
-    };
-  }
-  return {
-    greetingLabel: "\u665a\u5b89\uff0c",
-    greetingMoment: "\u591c\u665a\u5b89\u5b81",
-    greetingIcon: "\u263e",
-    greetingHint:
-      "\u4eca\u5929\u8f9b\u82e6\u4e86\uff0c\u4e0d\u5982\u5148\u628a\u660e\u5929\u7684\u7a7f\u642d\u7075\u611f\u7559\u4e0b\uff0c\u660e\u65e9\u4f1a\u66f4\u4ece\u5bb9\uff0c\u4e5f\u66f4\u4f18\u96c5\u4e9b\u3002"
-  };
 }
 
 function getGreetingViewState() {
@@ -1751,7 +1672,9 @@ function buildWeatherViewState(currentScene, weatherData, options = {}) {
     weatherLoading && !weatherData
       ? "\u5929\u6c14\u52a0\u8f7d\u4e2d"
       : weather.weather;
-  const weatherTips = String(weather.tips || "").trim();
+  const weatherTips =
+    String(weather.tips || "").trim() ||
+    (weatherData ? buildLayerAdvice(weather, options.sensitivity).summary : "");
 
   return {
     weatherCity: weather.city || DEFAULT_WEATHER.city,
