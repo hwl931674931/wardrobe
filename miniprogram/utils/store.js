@@ -1,4 +1,5 @@
 const { defaultState, normalizeDefaultImageRef } = require("./data");
+const { estimateUtf8Bytes, DEFAULT_STORAGE_LIMIT_BYTES } = require("./storage-quota");
 
 const STORAGE_KEY = "closet_codex_state_v1";
 const SHARDED_STATE_KEYS = [
@@ -254,6 +255,28 @@ function flushState() {
   }
 }
 
+function inspectLocalStorageUsage() {
+  const shards = {};
+  let totalBytes = 0;
+  const allKeys = [STORAGE_KEY].concat(SHARDED_STATE_KEYS.map(getShardStorageKey));
+  allKeys.forEach((key) => {
+    try {
+      const value = typeof wx !== "undefined" && wx.getStorageSync ? wx.getStorageSync(key) : null;
+      const bytes = value ? estimateUtf8Bytes(value) : 0;
+      shards[key] = bytes;
+      totalBytes += bytes;
+    } catch (error) {
+      shards[key] = 0;
+    }
+  });
+  return {
+    totalBytes,
+    limitBytes: DEFAULT_STORAGE_LIMIT_BYTES,
+    ratio: Number((totalBytes / DEFAULT_STORAGE_LIMIT_BYTES).toFixed(3)),
+    shards
+  };
+}
+
 module.exports = {
   STORAGE_KEY,
   SHARDED_STATE_KEYS,
@@ -262,5 +285,6 @@ module.exports = {
   mergeState,
   loadState,
   saveState,
-  flushState
+  flushState,
+  inspectLocalStorageUsage
 };
