@@ -2,6 +2,18 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v0.4.0] - 2026-12-25
+
+### Changed
+- 前端核心页面瘦身与纯逻辑复用：抽离并接入 `wardrobe-classifier`、`greeting`、`region-helper`、`feed-layout`，并将 `cpw`、`weather-advice`、`travel-packer`、`storage-quota`、`error-catalog` 正式接入对应页面与存储层（累计净删 300+ 行重复内联逻辑）。
+- 修复 `sakura`（柔雾樱花）主题按钮强调色对比度，使全部 10 套皮肤在 `--accent-text` / `--accent` 按钮组合上均满足严格 WCAG AA（≥ 4.5:1）。
+- 修复 `storage-quota` 在小程序运行时无 Node `Buffer` 时的 UTF-8 字节数计算兼容问题。
+
+### Added
+- 补齐 `transfer` 社区云函数全套离线测试（发布、`msgSecCheck`/`imgSecCheck` 审核、发现/热门/关注流、日去重浏览量、点赞/作者删帖/举报/跟着穿幂等）以及分片存储、引导、分享、CLI 校验测试，全仓离线测试增至 **59 套**。
+- 强化 `tools/smoke-check.js`（校验 `app.json` 全部页面四件套与 11 个云函数包完整性），新增 `npm run theme:check` 门禁并接入 GitHub Actions CI。
+- 新增 `cloudbaserc.json.example`、`docs/cloudbase-cli-deploy.md`、`.editorconfig`、`.eslintrc.json`、`ADR-006` 与 `docs/testing-matrix.md`。
+
 ## [v0.3.0] - 2026-12-25
 
 ### Added
@@ -27,10 +39,9 @@
 - 中英双语 README（含 5 张核心页面界面预览截图、5 步部署指南、配套服务 wardrobe-api v0.1.x 兼容表、隐私与第三方服务说明）。
 - 全部外部接口地址（WARDROBE_TRANSPARENT_BASE_URL、ARCAI_HOST、WEATHER_API_URL、GEOCODE_API_URL）均通过环境变量配置，代码无硬编码真实端点或密钥。
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
-- 一键测试与门禁脚本（
-pm run setup / 
-pm run check:public / 
-pm run lint / 
-pm test）及 GitHub Actions CI（Node 18 / 22）。
+- 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v0.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.4.0
+[v0.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.3.0
+[v0.2.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.2.0
 [v0.1.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.1.0
