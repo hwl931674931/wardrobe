@@ -2,6 +2,21 @@
 
 本文件记录所有对使用者可见的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [v1.1.0] - 2026-12-26
+
+基于 `v1.0.0` 真实人工点击 UAT 反馈，围绕日常体验、备份恢复、自检排障与端到端校验进行成熟度打磨。
+
+### Fixed
+- 修复穿搭灵感社区 `pages/inspiration/index.js` 中 `onShareAppMessage()` 读取 `detailPost` 导致打开帖子详情时转发未携带当前帖子标题与封面的问题（改为读取 `selectedTransferPost`）。
+
+### Added
+- **深度链接支持**：首页支持 `?scene=<id>` 直达对应穿搭场景，社区支持 `?postId=<id>` 直达指定分享详情弹窗。
+- **首页实时搭配评分徽章**：在画布右上角接入 `utils/outfit-badge`（基于 `outfit-scoring` + `weather-advice`），展示实时「搭配评分 · 配色和谐度」标签，自动跟随 10 套皮肤主题变量。
+- **个人中心「衣橱备份与恢复」**：在原有 JSON / CSV 导出基础上新增「从剪贴板恢复 JSON 备份（安全去重合并）」，预览新增与跳过件数并二次确认（`utils/wardrobe-backup-merge`）。
+- **个人中心「系统与存储自检」弹窗**：无需看日志即可一键查看云开发连接状态、登录态、当前皮肤与 WCAG 对比度、本地分片缓存占用 KB/%、衣橱闲置/未穿统计与穿搭打卡数（`utils/profile-diagnostics`）。
+- **端到端输入与上传守卫**：衣橱选图后接入 `image-guard` 前置格式/体积预检；社区发帖接入 `community-sanitizer` 控制字符清洗。
+- **可复用自动化真机点击 UAT 工具**：新增 `tools/uat/run-smoke-uat.js` 与 `docs/uat-guide.md`，支持一键跑通全量 8 页真机模拟点击与零异常门禁；离线单测增至 **84 套**。
+
 ## [v1.0.0] - 2026-12-25
 
 首个正式里程碑版本！涵盖双部署模式、10 套 WCAG AA 皮肤、全栈模块化与 81 套全离线回归测试。
@@ -51,6 +66,7 @@
 - **GNU AGPL-3.0 + 商业授权双许可**（LICENSE + COMMERCIAL-LICENSE.md），及 CONTRIBUTING.md、SECURITY.md、CODE_OF_CONDUCT.md、Issue / PR 模板。
 - 一键测试与门禁脚本（`npm run setup` / `npm run check:public` / `npm run lint` / `npm test`）及 GitHub Actions CI（Node 18 / 22）。
 
+[v1.1.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.1.0
 [v1.0.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v1.0.0
 [v0.4.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.4.0
 [v0.3.0]: https://github.com/hwl931674931/wardrobe/releases/tag/v0.3.0
