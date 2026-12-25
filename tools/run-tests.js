@@ -52,6 +52,7 @@ const tests = [
   "tools/localdebug/test-transfer-moderation.js",
   "tools/localdebug/test-wardrobe-classifier.js",
   "tools/localdebug/test-greeting.js",
+  "tools/localdebug/test-date-helper.js",
   "tools/localdebug/test-region-helper.js",
   "tools/localdebug/test-feed-layout.js",
   "tools/localdebug/test-store-sharding.js",
