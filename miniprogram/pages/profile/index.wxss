@@ -2,7 +2,7 @@
   display: flex;
   gap: 24rpx;
   padding: 30rpx;
-  background: linear-gradient(135deg, #ead5d7 0%, #f3e5de 100%);
+  background: linear-gradient(135deg, var(--bg-pill-active, #ead5d7) 0%, var(--bg-card-soft, #f3e5de) 100%);
 }
 
 .profile-hero-guest {
@@ -50,7 +50,7 @@
 }
 
 .profile-name {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 44rpx;
   font-weight: 800;
   line-height: 1.2;
@@ -89,20 +89,20 @@
   min-height: 220rpx;
   padding: 24rpx;
   border-radius: 30rpx;
-  background: #efe2dc;
+  background: var(--bg-card-soft, #efe2dc);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
 .stat-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 30rpx;
   font-weight: 700;
 }
 
 .stat-summary {
-  color: #6d5d59;
+  color: var(--text-secondary, #6d5d59);
   font-size: 22rpx;
   line-height: 1.7;
 }
@@ -116,7 +116,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 26rpx 0;
-  border-top: 2rpx solid rgba(116, 87, 91, 0.08);
+  border-top: 2rpx solid var(--border-color, rgba(116, 87, 91, 0.08));
 }
 
 .preference-row:first-child {
@@ -124,13 +124,13 @@
 }
 
 .preference-label {
-  color: #463836;
+  color: var(--text-primary, #463836);
   font-size: 28rpx;
   font-weight: 600;
 }
 
 .preference-value {
-  color: #8d817b;
+  color: var(--text-secondary, #8d817b);
   font-size: 24rpx;
 }
 
