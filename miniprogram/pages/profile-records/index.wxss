@@ -17,7 +17,7 @@
 }
 
 .record-title {
-  color: #3d2f2d;
+  color: var(--text-primary, #3d2f2d);
   font-size: 30rpx;
   font-weight: 700;
   line-height: 1.4;
@@ -36,15 +36,15 @@
 .record-badge {
   padding: 8rpx 16rpx;
   border-radius: 999rpx;
-  background: #efe2dc;
-  color: #694f53;
+  background: var(--bg-pill-active, #efe2dc);
+  color: var(--text-primary, #694f53);
   font-size: 20rpx;
   line-height: 1.2;
 }
 
 .record-badge-light {
-  background: #f5eeea;
-  color: #8b7a74;
+  background: var(--bg-card-soft, #f5eeea);
+  color: var(--text-secondary, #8b7a74);
 }
 
 .record-delete-icon {
@@ -55,7 +55,7 @@
 
 .record-reason {
   margin-top: 16rpx;
-  color: #5b4b49;
+  color: var(--text-secondary, #5b4b49);
   font-size: 24rpx;
   line-height: 1.7;
 }

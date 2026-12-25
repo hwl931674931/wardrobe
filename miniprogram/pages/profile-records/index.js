@@ -154,6 +154,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     this.syncPage();
 
     app
