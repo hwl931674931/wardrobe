@@ -1,8 +1,12 @@
+const { getActiveThemeId, getActiveThemeStyle } = require("../utils/theme");
+
 Component({
   data: {
     selected: "/pages/home/index",
     hidden: false,
     switchingPath: "",
+    themeId: getActiveThemeId(),
+    themeStyle: getActiveThemeStyle(),
     tabs: [
       {
         text: "今日穿搭",

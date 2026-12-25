@@ -1,4 +1,4 @@
-<view wx:if="{{!hidden}}" class="tab-shell">
+<view wx:if="{{!hidden}}" class="tab-shell" style="{{themeStyle}}">
   <view class="tab-panel">
     <view
       wx:for="{{tabs}}"

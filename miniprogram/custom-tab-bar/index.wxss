@@ -8,7 +8,7 @@
   align-items: flex-end;
   min-height: calc(env(safe-area-inset-bottom) + 48rpx);
   padding: 8rpx 22rpx 12rpx;
-  background: #f8f3f0;
+  background: var(--tab-shell-bg, #f8f3f0);
   box-sizing: border-box;
 }
 
@@ -19,9 +19,9 @@
   gap: 8rpx;
   width: 100%;
   padding: 9rpx 10rpx;
-  border: 1rpx solid rgba(116, 87, 91, 0.08);
+  border: 1rpx solid var(--tab-border, rgba(116, 87, 91, 0.08));
   border-radius: 32rpx;
-  background: rgba(255, 250, 247, 0.94);
+  background: var(--tab-panel-bg, rgba(255, 250, 247, 0.94));
   box-shadow: 0 -8rpx 28rpx rgba(82, 60, 54, 0.08);
   backdrop-filter: blur(22rpx);
 }
@@ -35,14 +35,14 @@
   min-height: 82rpx;
   padding: 7rpx 0 9rpx;
   border-radius: 24rpx;
-  color: #8a8079;
+  color: var(--tab-text, #8a8079);
   transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .tab-item-active {
   transform: translateY(-3rpx);
-  background: rgba(116, 87, 91, 0.1);
-  color: #5f4647;
+  background: var(--tab-active-bg, rgba(116, 87, 91, 0.1));
+  color: var(--tab-active-text, #5f4647);
 }
 
 .tab-dot {
