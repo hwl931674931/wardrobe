@@ -113,6 +113,7 @@ celerybeat.pid
 !.env.example
 !.env.*.example
 config/*.local
+cloudbaserc.json
 
 # 本地调试、测试结果与记忆数据
 .workbuddy/
