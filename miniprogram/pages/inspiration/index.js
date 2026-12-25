@@ -7,6 +7,7 @@ const {
 } = require("../../utils/data");
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { buildCommunityPostShareCard } = require("../../utils/share-card");
+const { sanitizePostDraft, stripControlChars } = require("../../utils/community-sanitizer");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const {
   buildFavoriteMap,
@@ -252,12 +253,16 @@ Page({
     publishSubmitting: false
   },
 
-  onLoad() {
+  onLoad(options) {
     showNativeShareMenu();
+    const postId = options && options.postId ? decodeURIComponent(String(options.postId)).trim() : "";
+    if (postId) {
+      this._pendingDeepLinkPostId = postId;
+    }
   },
 
   onShareAppMessage() {
-    const activePost = this.data && this.data.detailPost;
+    const activePost = this.data && this.data.selectedTransferPost;
     if (activePost && activePost.id) {
       return buildCommunityPostShareCard({
         id: activePost.id,
@@ -325,6 +330,17 @@ Page({
       favoriteMap,
       isLoggedIn: !!authState.isLoggedIn
     });
+
+    if (this._pendingDeepLinkPostId) {
+      const deepLinked = transferPosts.find((item) => item && item.id === this._pendingDeepLinkPostId);
+      if (deepLinked) {
+        this._pendingDeepLinkPostId = "";
+        this.setData({
+          selectedTransferPost: deepLinked,
+          showTransferDetail: true
+        });
+      }
+    }
   },
 
   async loadTransferPosts(options = {}) {
@@ -846,7 +862,14 @@ Page({
       return;
     }
 
-    const caption = String(this.data.publishCaption || "").trim();
+    const rawTitle = String(this.data.publishTitle || "").trim();
+    const rawCaption = String(this.data.publishCaption || "").trim();
+    const sanitizedDraft = sanitizePostDraft({
+      title: rawTitle || primaryItem.title || "穿搭分享",
+      caption: rawCaption,
+      itemIds: selectedItems.map((item) => item.id)
+    });
+    const caption = sanitizedDraft.caption;
     if (!caption) {
       wx.showToast({
         title: "写一句穿搭说明吧",
@@ -869,7 +892,7 @@ Page({
           image: item.image
         })),
         userProfile: state.userProfile || {},
-        title: String(this.data.publishTitle || "").trim(),
+        title: rawTitle ? stripControlChars(rawTitle).slice(0, 36) : "",
         caption,
         sceneLabel: this.data.publishScene,
         image: primaryItem.image,
