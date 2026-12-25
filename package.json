@@ -10,6 +10,8 @@
     "test": "node tools/run-tests.js",
     "smoke:check": "node tools/smoke-check.js",
     "lint": "node tools/smoke-check.js",
-    "check:public": "node tools/check-public-sanitization.js"
+    "check:public": "node tools/check-public-sanitization.js",
+    "theme:list": "node tools/select-theme.js --list",
+    "theme:set": "node tools/select-theme.js"
   }
 }
