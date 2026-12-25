@@ -64,6 +64,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     this.syncPage({ preferCache: true }).catch((error) => {
       console.warn("[profile-travel] local sync failed", error);
     });
