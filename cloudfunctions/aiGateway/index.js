@@ -21,7 +21,7 @@ const REQUEST_TIMEOUT_MS = Math.max(
 );
 // 构建标识：用于确认「云端跑的到底是哪一版代码」。
 // 每次改动云函数后请递增此值，云端测试返回 { action:"ping" } 时即可据此判断部署是否生效。
-const AI_GATEWAY_BUILD = "2026-12-24.2";
+const AI_GATEWAY_BUILD = "2026-12-25.1";
 const ALLOWED_TEXT_CHAT_PURPOSES = new Set([
   "outfit-match",
   "travel-packing",
@@ -42,9 +42,23 @@ function isServerFunctionCall() {
   return source.split(",").pop().trim() === "scf";
 }
 
-function wardrobeTransparentEnabled() {
+function resolveTransparentProvider() {
   const provider = normalizeText(process.env.WARDROBE_TRANSPARENT_PROVIDER || "fastapi").toLowerCase();
-  return provider === "fastapi";
+  if (provider === "aliyun" || provider === "dashscope" || provider === "aliyun-dashscope") {
+    return "aliyun-dashscope";
+  }
+  if (provider === "fastapi") {
+    return "fastapi";
+  }
+  return "";
+}
+
+function wardrobeTransparentEnabled() {
+  return Boolean(resolveTransparentProvider());
+}
+
+function isAliyunTransparentProvider() {
+  return resolveTransparentProvider() === "aliyun-dashscope";
 }
 
 // 旧版小程序的画布只认 PNG；客户端兼容并验证前不得开启 WebP 原样保存。
@@ -480,7 +494,21 @@ async function uploadTransparentImage(owner, outputId, fileContent, ext, deadlin
 
 async function generateTransparentImage(event, deadline) {
   requireServerFunctionCall();
-  if (!wardrobeTransparentEnabled()) throw new Error("AI_GATEWAY_FASTAPI_IMAGE_DISABLED");
+  const provider = resolveTransparentProvider();
+  if (!provider) throw new Error("AI_GATEWAY_FASTAPI_IMAGE_DISABLED");
+  if (provider === "aliyun-dashscope") {
+    const { createAliyunDashScopeAdapter } = require("./providers/aliyun-dashscope");
+    const adapter = createAliyunDashScopeAdapter({
+      requestHttps,
+      validateTransparentImage,
+      uploadTransparentImage,
+      remainingBudgetMs,
+      resolveRequestTimeout,
+      reserveMs: ARCAI_IMAGE_RESERVE_MS,
+      logStep
+    });
+    return adapter.execute(event, deadline, process.env);
+  }
   const imageUrl = String(event.image_url || "");
   const outputId = String(event.outputId || "");
   const owner = String(event.owner || "");
@@ -810,26 +838,51 @@ exports.main = async (event = {}, context = {}) => {
 
     // 云端测试调用：{ "action": "envCheck" }
     if (action === "envCheck") {
-      const transparentEnabled = wardrobeTransparentEnabled();
+      const provider = resolveTransparentProvider();
+      const transparentEnabled = Boolean(provider);
+      const isFastApi = provider === "fastapi";
+      const isAliyun = provider === "aliyun-dashscope";
       const report = buildEnvReport([
-        { name: "RELAY_SIGNING_SECRET", required: transparentEnabled },
+        { name: "RELAY_SIGNING_SECRET", required: isFastApi },
         {
           name: FASTAPI_BASE_ENV,
-          required: transparentEnabled,
+          required: isFastApi,
           note: "配套服务根地址，形如 https://example.com，不要带路径"
         },
+        {
+          name: "ALIYUN_IMAGE_BASE_URL",
+          required: isAliyun,
+          note: "免 wardrobe-api 模式下阿里云异步图生图 HTTPS 接口地址"
+        },
+        {
+          name: "ALIYUN_TASK_BASE_URL",
+          required: isAliyun,
+          note: "免 wardrobe-api 模式下阿里云异步任务查询 HTTPS 根地址"
+        },
+        { name: "ALIYUN_API_KEY", required: isAliyun },
+        { name: "ALIYUN_IMAGE_MODEL", required: isAliyun },
         { name: "ARCAI_HOST", required: arcAiVisionEnabled() },
         { name: "ARCAI_VISION_API_KEY", required: arcAiVisionEnabled() },
         { name: "ARCAI_VISION_MODEL", required: arcAiVisionEnabled() }
       ]);
       report.build = AI_GATEWAY_BUILD;
-      report.wardrobeTransparentRoute = {
-        enabled: transparentEnabled,
-        host: transparentEnabled ? peekFastApiBase() : "",
-        outputMode: preserveTransparentWebp() ? "preserve-webp" : "png-only",
-        createPath: "/v1/wardrobe/transparent-tasks",
-        queryPath: "/v1/wardrobe/transparent-tasks/{taskKey}"
-      };
+      const aliyunPeek = isAliyun ? require("./providers/aliyun-config").peekAliyunConfig(process.env) : null;
+      report.wardrobeTransparentRoute = isAliyun
+        ? {
+            enabled: true,
+            provider: "aliyun-dashscope",
+            host: aliyunPeek && aliyunPeek.ok ? aliyunPeek.imageEndpoint : "",
+            taskBaseUrl: aliyunPeek && aliyunPeek.ok ? aliyunPeek.taskBaseUrl : "",
+            alphaMode: aliyunPeek && aliyunPeek.ok ? aliyunPeek.alphaMode : "auto-key"
+          }
+        : {
+            enabled: transparentEnabled,
+            provider: provider || "disabled",
+            host: isFastApi ? peekFastApiBase() : "",
+            outputMode: preserveTransparentWebp() ? "preserve-webp" : "png-only",
+            createPath: "/v1/wardrobe/transparent-tasks",
+            queryPath: "/v1/wardrobe/transparent-tasks/{taskKey}"
+          };
       const arcAiHost = peekArcAiHost();
       report.wardrobeVisionRoute = { enabled: arcAiVisionEnabled(), host: arcAiHost, path: "/v1/chat/completions" };
       const hasCustomTextLlm = Boolean(normalizeText(process.env.LLM_HOST) && normalizeText(process.env.LLM_API_KEY));

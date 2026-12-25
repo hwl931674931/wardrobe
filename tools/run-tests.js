@@ -10,6 +10,10 @@ const repoRoot = path.resolve(__dirname, "..");
 const tests = [
   "tools/localdebug/test-gateway-routing.js",
   "tools/localdebug/test-gateway-resume.js",
+  "tools/localdebug/test-aliyun-config.js",
+  "tools/localdebug/test-aliyun-payload.js",
+  "tools/localdebug/test-aliyun-alpha.js",
+  "tools/localdebug/test-aliyun-dashscope.js",
   "tools/localdebug/test-arcai-worker.js",
   "tools/localdebug/test-improvements.js",
   "tools/localdebug/test-ai-stage-report.js",

@@ -148,6 +148,9 @@ function loadGateway(overrides = {}, plannedResponses = [], options = {}) {
           }
         };
       }
+      if (name === "./providers/aliyun-dashscope" || name === "./providers/aliyun-config") {
+        return createRequire(gatewayPath)(name);
+      }
       throw new Error(`测试禁止加载未授权模块：${name}`);
     }
   };
@@ -291,6 +294,30 @@ const tests = [
     const result = await fixture.invoke(visionInput);
     assert.equal(result.error, "AI_GATEWAY_MISSING_ENV_ARCAI_HOST");
     assert.equal(fixture.calls.length, 0);
+  }],
+  ["免 wardrobe-api 阿里云直连模式 envCheck 与异步 submit 路由正常", async () => {
+    const aliyunEnv = {
+      WARDROBE_TRANSPARENT_PROVIDER: "aliyun-dashscope",
+      WARDROBE_TRANSPARENT_BASE_URL: "",
+      RELAY_SIGNING_SECRET: "",
+      ALIYUN_IMAGE_BASE_URL: "https://api.example.com/v1/services/aigc/image2image/image-synthesis",
+      ALIYUN_TASK_BASE_URL: "https://api.example.com/v1/tasks",
+      ALIYUN_API_KEY: "stub-aliyun-key",
+      ALIYUN_IMAGE_MODEL: "wanx-v1"
+    };
+    const checkFixture = loadGateway(aliyunEnv);
+    const report = await checkFixture.invoke({ action: "envCheck" });
+    assert.equal(report.ok, true);
+    assert.equal(report.wardrobeTransparentRoute.provider, "aliyun-dashscope");
+    assert.equal(report.wardrobeTransparentRoute.alphaMode, "auto-key");
+
+    const submitFixture = loadGateway(aliyunEnv, [
+      { output: { task_id: "dash-task-e2e-001", task_status: "PENDING" } }
+    ]);
+    const submitted = await submitFixture.invoke(createInput);
+    assert.equal(submitted.pending, true);
+    assert.equal(submitted.taskKey, "dash-task-e2e-001");
+    assert.equal(submitFixture.calls[0].headers["X-DashScope-Async"], "enable");
   }],
   ["非 HTTPS 的 ARCAI_HOST 直接拒绝", async () => {
     const fixture = loadGateway({ ARCAI_HOST: "http://vision.example.com/v1" }, []);
