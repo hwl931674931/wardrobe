@@ -37,6 +37,11 @@ function runDoctor(rootDir = repoRoot) {
   const missingDocs = requiredDocs.filter((f) => !fs.existsSync(path.join(rootDir, f)));
   add("governance-files", missingDocs.length === 0, missingDocs.length ? `missing: ${missingDocs.join(",")}` : "all present");
 
+  // 5. Deployment templates present
+  const templates = ["config/ai.env.example", "cloudbaserc.json.example"];
+  const missingTemplates = templates.filter((f) => !fs.existsSync(path.join(rootDir, f)));
+  add("deploy-templates", missingTemplates.length === 0, missingTemplates.length ? `missing: ${missingTemplates.join(",")}` : "all present");
+
   const ok = checks.every((c) => c.ok);
   return { ok, checks };
 }
