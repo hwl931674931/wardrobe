@@ -6,8 +6,8 @@
   margin: 0 -32rpx 16rpx;
   padding: 28rpx 32rpx 16rpx;
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 44%),
-    linear-gradient(180deg, #f3e7de 0%, #f8f3f0 100%);
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, var(--bg-card-soft, #f3e7de) 0%, var(--bg-page, #f8f3f0) 100%);
 }
 
 .home-greeting-chip {
@@ -16,8 +16,8 @@
   min-height: 56rpx;
   padding: 0 18rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.66);
-  color: #8a675e;
+  background: var(--bg-card, rgba(255, 255, 255, 0.66));
+  color: var(--accent, #8a675e);
   font-size: 22rpx;
   font-weight: 700;
   letter-spacing: 2rpx;
@@ -31,14 +31,14 @@
 }
 
 .home-greeting-title {
-  color: #7f5b54;
+  color: var(--accent, #7f5b54);
   font-size: 54rpx;
   font-weight: 700;
   line-height: 1.08;
 }
 
 .home-greeting-name {
-  color: #4d3530;
+  color: var(--text-primary, #4d3530);
   font-size: 66rpx;
   font-weight: 700;
   line-height: 1.02;
@@ -48,7 +48,7 @@
 .home-greeting-copy {
   margin-top: 18rpx;
   max-width: 480rpx;
-  color: #8e7b73;
+  color: var(--text-secondary, #8e7b73);
   font-size: 24rpx;
   line-height: 1.7;
 }
@@ -58,21 +58,21 @@
 }
 
 .home-module-title {
-  color: #342927;
+  color: var(--text-primary, #342927);
   font-size: 34rpx;
   font-weight: 700;
 }
 
 .home-module-copy {
   margin-top: 10rpx;
-  color: #8d817b;
+  color: var(--text-secondary, #8d817b);
   font-size: 24rpx;
   line-height: 1.6;
 }
 
 .weather-card {
   padding: 28rpx;
-  background: linear-gradient(135deg, #f2e4d8, #f7ece2);
+  background: linear-gradient(135deg, var(--bg-pill-active, #f2e4d8), var(--bg-card-soft, #f7ece2));
 }
 
 .weather-badge {
@@ -81,8 +81,8 @@
   min-height: 56rpx;
   padding: 0 18rpx;
   border-radius: 999rpx;
-  background: rgba(255, 255, 255, 0.66);
-  color: #8a675e;
+  background: var(--bg-card, rgba(255, 255, 255, 0.66));
+  color: var(--accent, #8a675e);
   font-size: 22rpx;
   font-weight: 700;
   letter-spacing: 2rpx;
@@ -93,7 +93,7 @@
   align-items: center;
   gap: 14rpx;
   margin-top: 16rpx;
-  color: #8f6f57;
+  color: var(--text-secondary, #8f6f57);
   font-size: 24rpx;
   line-height: 1.5;
 }
