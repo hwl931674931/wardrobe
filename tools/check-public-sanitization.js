@@ -62,7 +62,7 @@ const secretRules = [
   { name: "real WeChat AppID", regex: /\bwx[0-9a-f]{16}\b/g, allow: /^wx0{16}$/ },
   { name: "sk- API key", regex: /\bsk-[A-Za-z0-9_-]{20,}\b/g },
   { name: "Tencent Cloud AKID", regex: /\bAKID[A-Za-z0-9]{16,}\b/g },
-  { name: "hardcoded upstream API host", regex: /\b(?:arcaiapi\.com|apis\.tianapi\.com)\b/gi }
+  { name: "hardcoded upstream API host", regex: /\b(?:arcaiapi\.com|apis\.tianapi\.com|dashscope\.aliyuncs\.com)\b/gi }
 ];
 
 for (const rel of trackedFiles) {

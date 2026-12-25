@@ -40,12 +40,17 @@
 - **旅行穿搭与 AI 打包清单**：按目的地天气规划每日旅行穿搭，一键让 AI 生成查漏补缺的行李清单。
 - **穿搭灵感社区（内建合规安全）**：支持多选单品发布整套穿搭、点赞、独立收藏「跟着穿」（不污染个人单品库），集成微信文本 2.0（`msgSecCheck`）与图片安全检测（`imgSecCheck`）及删帖/举报治理。
 
-### 🧩 配套 API 服务：[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)
+### 🧩 两种透明底部署模式（任选其一）
 
-本项目的衣物透明底生成与结构化识图能力，依赖配套后端项目 **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** 提供异步透明图处理接口：
+本项目支持两种透明底生图模式，通过 `aiGateway` 的环境变量 `WARDROBE_TRANSPARENT_PROVIDER` 一键切换：
 
-- **配套仓库**：https://github.com/hwl931674931/wardrobe-api （请与本项目一同部署，并在云函数 `aiGateway` 的环境变量 `WARDROBE_TRANSPARENT_BASE_URL` 中指向你部署好的 `wardrobe-api` HTTPS 服务地址）
-- **交互方式**：小程序不直连外部模型与密钥，统一由云函数 `wardrobeMatting_Worker` → `aiGateway` 签发 HMAC 短时凭证（`RELAY_SIGNING_SECRET`）后调用 `wardrobe-api` 的 `/v1/wardrobe/transparent-tasks` 创建与轮询任务，并将校验后的透明 PNG 转存到你的微信云存储。
+| 模式 | `WARDROBE_TRANSPARENT_PROVIDER` | 特点 | 适合场景 |
+| :--- | :--- | :--- | :--- |
+| **模式 A：配套 `wardrobe-api` 版（默认）** | `fastapi` | 独立 FastAPI 异步任务队列、配额限流与 WebP/PNG 校验（[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)） | 已有服务器/容器、追求高可控性与多通道视觉兜底 |
+| **模式 B：免 `wardrobe-api` 阿里云直连版** | `aliyun-dashscope` | **无需自建任何服务器**，纯微信云函数调用阿里云异步图生图（`X-DashScope-Async: enable`），拆分 `submit → poll → auto-key 透明抠图上传 → aiClothParse` 四短步，**每步严格控制在 60s 内** | 个人零服务器快速自部署 |
+
+- **模式 A 配套仓库**：https://github.com/hwl931674931/wardrobe-api （在 `aiGateway` 的 `WARDROBE_TRANSPARENT_BASE_URL` 指向你的服务 HTTPS 根地址，并通过 `RELAY_SIGNING_SECRET` 签名通信）。
+- **模式 B 阿里云直连配置**：将 `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope`，并填写 `ALIYUN_IMAGE_BASE_URL`、`ALIYUN_TASK_BASE_URL`、`ALIYUN_API_KEY`、`ALIYUN_IMAGE_MODEL`（均通过环境变量注入，模板见 [config/ai.env.example](./config/ai.env.example)）。
 
 ```mermaid
 flowchart LR
@@ -98,9 +103,11 @@ flowchart LR
 
 | 所在云函数 | 环境变量 | 必填 | 说明 |
 |---|---|---|---|
-| `aiGateway` | `WARDROBE_TRANSPARENT_PROVIDER` | 建议 | 默认 `fastapi`（对接 `wardrobe-api`） |
-| `aiGateway` | `WARDROBE_TRANSPARENT_BASE_URL` | **是** | `wardrobe-api` 的 HTTPS 根地址（不含路径） |
-| `aiGateway` | `RELAY_SIGNING_SECRET` | **是** | 与 `wardrobe-api` 约定的 HMAC 签名密钥 |
+| `aiGateway` | `WARDROBE_TRANSPARENT_PROVIDER` | 建议 | `fastapi`（对接 `wardrobe-api`）或 `aliyun-dashscope`（免服务器阿里云直连） |
+| `aiGateway` | `WARDROBE_TRANSPARENT_BASE_URL` | 模式 A 必填 | `wardrobe-api` 的 HTTPS 根地址（不含路径） |
+| `aiGateway` | `RELAY_SIGNING_SECRET` | 模式 A 必填 | 与 `wardrobe-api` 约定的 HMAC 签名密钥 |
+| `aiGateway` | `ALIYUN_IMAGE_BASE_URL` / `ALIYUN_TASK_BASE_URL` | 模式 B 必填 | 免 `wardrobe-api` 模式下阿里云异步图生图与任务查询 HTTPS 地址 |
+| `aiGateway` | `ALIYUN_API_KEY` / `ALIYUN_IMAGE_MODEL` | 模式 B 必填 | 阿里云图生图 API Key 与模型名（可选 `ALIYUN_ALPHA_MODE=auto-key`） |
 | `aiGateway` | `ARCAI_HOST` | **是** | 视觉/默认推理的 HTTPS OpenAI 兼容根地址（例如 `https://api.example.com/v1`） |
 | `aiGateway` | `ARCAI_VISION_API_KEY` | **是** | 视觉识图模型 API Key |
 | `aiGateway` | `ARCAI_VISION_MODEL` | **是** | 视觉识图模型名称 |
