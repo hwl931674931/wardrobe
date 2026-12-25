@@ -7,6 +7,7 @@ const {
   wardrobeItems: seedWardrobeItems
 } = require("../../utils/data");
 const { shouldShowStep, advanceStep, skipOnboarding } = require("../../utils/onboarding");
+const { exportWardrobeJson, exportWardrobeCsv } = require("../../utils/wardrobe-export");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
   listThemes,
@@ -395,6 +396,27 @@ Page({
       .catch((error) => {
         console.warn("[profile] background refresh failed", serializeError(error));
       });
+  },
+
+  onExportWardrobeTap() {
+    const state = app.getState ? app.getState() : {};
+    const items = Array.isArray(state && state.wardrobeItems) ? state.wardrobeItems : [];
+    wx.showActionSheet({
+      itemList: ["复制 JSON 备份（含完整结构）", "复制 CSV 表格（Excel 兼容）"],
+      success: (res) => {
+        const isCsv = res && res.tapIndex === 1;
+        const payload = isCsv ? exportWardrobeCsv(items) : exportWardrobeJson(items);
+        wx.setClipboardData({
+          data: payload,
+          success: () => {
+            wx.showToast({
+              title: isCsv ? `已复制 ${items.length} 件单品 CSV` : `已复制 ${items.length} 件单品 JSON`,
+              icon: "none"
+            });
+          }
+        });
+      }
+    });
   },
 
   onSelectTheme(event) {

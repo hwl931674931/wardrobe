@@ -77,6 +77,7 @@
     </view>
   </view>
 
+  <button class="secondary-btn profile-action-btn" bindtap="onExportWardrobeTap">导出衣橱备份</button>
   <button class="secondary-btn profile-action-btn" open-type="feedback">问题反馈</button>
   <button wx:if="{{isLoggedIn}}" class="secondary-btn profile-action-btn" bindtap="onLogoutTap">退出登录</button>
 
