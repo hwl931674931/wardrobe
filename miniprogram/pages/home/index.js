@@ -1832,6 +1832,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     if (!this.weatherReady) {
       const cachedWeather = this.weatherData || loadCachedHomeWeather();
       if (cachedWeather) {

@@ -846,6 +846,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     const state = app.getState();
     const localTravelPlans = getDisplayableLocalTravelPlans(this.localTravelPlans, state);
     if (localTravelPlans.length) {

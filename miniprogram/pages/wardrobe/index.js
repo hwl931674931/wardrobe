@@ -1592,6 +1592,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     this.syncPage().catch((error) => {
       console.warn("[wardrobe] local sync failed", error);
     });

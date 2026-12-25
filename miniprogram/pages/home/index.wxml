@@ -1,4 +1,4 @@
-<view class="page-shell home-page">
+<view class="page-shell home-page" style="{{themeStyle}}">
   <view class="home-greeting-band" style="padding-top: {{greetingPaddingTop}}px;">
     <view class="home-greeting-chip">{{greetingIcon}} {{greetingMoment}}</view>
     <view class="home-greeting-line">

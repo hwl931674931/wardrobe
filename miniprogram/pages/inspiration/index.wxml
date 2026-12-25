@@ -1,4 +1,4 @@
-<view class="page-shell inspiration-page">
+<view class="page-shell inspiration-page" style="{{themeStyle}}">
   <view class="section tab-strip">
     <view
       wx:for="{{tabs}}"

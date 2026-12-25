@@ -1,4 +1,4 @@
-<view class="page-shell travel-page">
+<view class="page-shell travel-page" style="{{themeStyle}}">
   <view class="travel-greeting-band" style="padding-top: {{topBlankPaddingTop}}px;">
     <view class="travel-greeting-chip">旅行规划</view>
     <view class="travel-greeting-line">

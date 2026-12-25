@@ -322,6 +322,7 @@ Page({
   },
 
   onShow() {
+    require("../../utils/theme").applyThemeToPage(this);
     this.syncPage();
     this.syncTabBar();
     this.loadTransferPosts({ silent: true });

@@ -1,4 +1,4 @@
-<view class="page-shell wardrobe-page">
+<view class="page-shell wardrobe-page" style="{{themeStyle}}">
   <view class="wardrobe-greeting-band">
     <view class="wardrobe-greeting-chip">我的衣橱</view>
     <view class="wardrobe-greeting-line">
