@@ -13,6 +13,7 @@
     "check:public": "node tools/check-public-sanitization.js",
     "theme:list": "node tools/select-theme.js --list",
     "theme:set": "node tools/select-theme.js",
+    "theme:check": "node tools/check-theme-tokens.js",
     "doctor": "node tools/doctor.js"
   }
 }
