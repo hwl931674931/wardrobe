@@ -180,7 +180,7 @@ flowchart LR
 
 ```bash
 npm run setup        # 安装测试所需的云函数依赖
-npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG 校验 + 冒烟检查 + 74 套离线回归测试
+npm run verify:all   # 一键运行脱敏检查 + 仓库自检 + 皮肤 WCAG 校验 + 冒烟检查 + 81 套离线回归测试
 ```
 
 ### 🔒 隐私与第三方服务说明
@@ -282,7 +282,7 @@ Requires Node.js 18+.
 
 ```bash
 npm run setup        # install cloud-function dependencies needed by tests (pngjs, etc.)
-npm run verify:all   # runs public sanitization guard + doctor + theme WCAG check + smoke check + 74 offline test suites
+npm run verify:all   # runs public sanitization guard + doctor + theme WCAG check + smoke check + 81 offline test suites
 ```
 
 ### 🔒 Privacy & Third-Party Services

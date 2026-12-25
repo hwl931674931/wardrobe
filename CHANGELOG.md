@@ -4,13 +4,13 @@
 
 ## [v1.0.0] - 2026-12-25
 
-首个正式里程碑版本！涵盖双部署模式、10 套 WCAG AA 皮肤、全栈模块化与 74 套全离线回归测试。
+首个正式里程碑版本！涵盖双部署模式、10 套 WCAG AA 皮肤、全栈模块化与 81 套全离线回归测试。
 
 ### Highlights
 - **双模式透明底入库正式稳定**：模式 A（对接 `wardrobe-api` `v1.0.x`）与模式 B（免服务器阿里云异步 `<60s` 纯云函数直连 `WARDROBE_TRANSPARENT_PROVIDER=aliyun-dashscope`）共存于 `main`，按环境变量一键切换。
 - **10 套 WCAG AA 皮肤与实机预览**：补齐 `slate`（莫兰迪蓝灰）与 `matcha`（抹茶拿铁）实机截图及 10 套皮肤切换器预览，全皮肤强制通过 `npm run theme:check`（20 项 CSS Token + ≥ 4.5:1 对比度）。
 - **核心页面与云客户端模块化**：进一步从 `pages/home/index.js` 与 `utils/cloud.js` 抽离 `weather-icons`、`hero-style`、`cloud-state-filter`、`cloud-record-limiter`、`cloud-log`（累计净减 600+ 行重复内联代码）。
-- **74 套全离线回归测试 + `npm run verify:all` 一键门禁**：覆盖全部 11 个云函数与核心前端纯逻辑模块；新增 `ADR-007`、`docs/upgrade-v1.md`、`docs/deployment-checklist.md`、`docs/privacy-and-compliance.md`、`docs/glossary.md` 与双语 README 全量对齐。
+- **81 套全离线回归测试 + `npm run verify:all` 一键门禁**：覆盖全部 11 个云函数与核心前端纯逻辑模块；新增 `ADR-007`、`docs/upgrade-v1.md`、`docs/deployment-checklist.md`、`docs/privacy-and-compliance.md`、`docs/glossary.md` 与双语 README 全量对齐。
 
 ## [v0.4.0] - 2026-12-25
 
