@@ -13,6 +13,14 @@ const {
   formatAiFailureLine
 } = require("../../utils/ai-stage");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
+const { calculateCpw } = require("../../utils/cpw");
+const {
+  CATEGORY_KIND_MAP,
+  AI_CATEGORY_MAP,
+  ONE_PIECE_DRESS_KEYWORDS,
+  STANDALONE_SKIRT_KEYWORDS,
+  SHOE_BAG_KEYWORDS
+} = require("../../utils/wardrobe-classifier");
 
 const MAX_IMPORT_COUNT = 9;
 const MAX_CONCURRENT_UPLOADS = 3;
@@ -63,133 +71,6 @@ const ALL_CATEGORY = {
   id: "all",
   label: "全部"
 };
-const CATEGORY_KIND_MAP = {
-  tops: "Top",
-  bottoms: "Bottom",
-  dresses: "Dress",
-  outers: "Outer",
-  shoes: "Shoes"
-};
-const AI_CATEGORY_MAP = {
-  上衣: "tops",
-  下装: "bottoms",
-  半身裙: "bottoms",
-  半裙: "bottoms",
-  短裙: "bottoms",
-  长裙: "bottoms",
-  百褶裙: "bottoms",
-  A字裙: "bottoms",
-  包臀裙: "bottoms",
-  牛仔裙: "bottoms",
-  伞裙: "bottoms",
-  鱼尾裙: "bottoms",
-  迷笛裙: "bottoms",
-  裙子: "bottoms",
-  连衣裙: "dresses",
-  连身裙: "dresses",
-  裙装: "dresses",
-  外套: "outers",
-  鞋子: "shoes",
-  鞋履: "shoes",
-  运动鞋: "shoes",
-  休闲鞋: "shoes",
-  乐福鞋: "shoes",
-  单鞋: "shoes",
-  平底鞋: "shoes",
-  高跟鞋: "shoes",
-  短靴: "shoes",
-  长靴: "shoes",
-  靴子: "shoes",
-  凉鞋: "shoes",
-  拖鞋: "shoes",
-  配饰: "shoes",
-  包袋: "shoes",
-  包包: "shoes",
-  手袋: "shoes",
-  手提包: "shoes",
-  单肩包: "shoes",
-  斜挎包: "shoes",
-  斜跨包: "shoes",
-  托特包: "shoes",
-  水桶包: "shoes",
-  通勤包: "shoes",
-  背包: "shoes",
-  双肩包: "shoes",
-  手拿包: "shoes",
-  钱包: "shoes",
-  卡包: "shoes",
-  腰包: "shoes",
-  链条包: "shoes"
-};
-const ONE_PIECE_DRESS_KEYWORDS = [
-  "\u8fde\u8863\u88d9",
-  "\u8fde\u8eab\u88d9",
-  "\u8336\u6b47\u88d9",
-  "\u886c\u886b\u88d9",
-  "\u540a\u5e26\u88d9"
-];
-const STANDALONE_SKIRT_KEYWORDS = [
-  "\u534a\u8eab\u88d9",
-  "\u534a\u88d9",
-  "\u767e\u8936\u88d9",
-  "\u77ed\u88d9",
-  "\u957f\u88d9",
-  "A\u5b57\u88d9",
-  "\u5305\u81c0\u88d9",
-  "\u725b\u4ed4\u88d9",
-  "\u4f1e\u88d9",
-  "\u9c7c\u5c3e\u88d9",
-  "\u88d9\u5b50"
-];
-const SHOE_BAG_KEYWORDS = [
-  "\u978b\u5b50",
-  "\u978b\u5c65",
-  "\u8fd0\u52a8\u978b",
-  "\u4f11\u95f2\u978b",
-  "\u4e50\u798f\u978b",
-  "\u5355\u978b",
-  "\u5e73\u5e95\u978b",
-  "\u9ad8\u8ddf\u978b",
-  "\u77ed\u9774",
-  "\u957f\u9774",
-  "\u9774\u5b50",
-  "\u51c9\u978b",
-  "\u62d6\u978b",
-  "\u914d\u9970",
-  "\u5305\u888b",
-  "\u5305\u5305",
-  "\u624b\u888b",
-  "\u624b\u63d0\u5305",
-  "\u5355\u80a9\u5305",
-  "\u659c\u630e\u5305",
-  "\u659c\u632e\u5305",
-  "\u6258\u7279\u5305",
-  "\u6c34\u6876\u5305",
-  "\u901a\u52e4\u5305",
-  "\u80cc\u5305",
-  "\u53cc\u80a9\u5305",
-  "\u624b\u62ff\u5305",
-  "\u94b1\u5305",
-  "\u5361\u5305",
-  "\u8170\u5305",
-  "\u94fe\u6761\u5305",
-  "shoe",
-  "sneaker",
-  "loafer",
-  "boot",
-  "sandal",
-  "flat",
-  "heel",
-  "bag",
-  "handbag",
-  "tote",
-  "crossbody",
-  "shoulder bag",
-  "backpack",
-  "clutch",
-  "purse",
-  "wallet"
-];
 const DEMO_WARDROBE_ITEM_IDS = seedWardrobeItems.reduce((result, item) => {
   result[item.id] = true;
   return result;
@@ -596,7 +477,7 @@ function computeItemCpw(item) {
   if (!Number.isFinite(price) || price <= 0 || wearCount <= 0) {
     return null;
   }
-  return Math.round((price / wearCount) * 10) / 10;
+  return calculateCpw(price, wearCount);
 }
 
 function formatCpwText(item) {
