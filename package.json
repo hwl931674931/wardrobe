@@ -1,5 +1,6 @@
 {
   "name": "wardrobe-repo-tools",
+  "version": "1.0.0",
   "private": true,
   "license": "AGPL-3.0-only",
   "engines": {
@@ -14,6 +15,7 @@
     "theme:list": "node tools/select-theme.js --list",
     "theme:set": "node tools/select-theme.js",
     "theme:check": "node tools/check-theme-tokens.js",
-    "doctor": "node tools/doctor.js"
+    "doctor": "node tools/doctor.js",
+    "verify:all": "npm run check:public && npm run doctor && npm run theme:check && npm run lint && npm test"
   }
 }
