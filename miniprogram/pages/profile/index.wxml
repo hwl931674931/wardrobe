@@ -1,4 +1,4 @@
-<view class="page-shell profile-page">
+<view class="page-shell profile-page" style="{{themeStyle}}">
   <view class="topbar">
     <view>
       <view class="topbar-subtitle"></view>
@@ -52,6 +52,29 @@
         <view class="preference-value">{{item.value}}</view>
       </view>
     </block>
+  </view>
+
+  <view wx:if="{{allowThemeSwitch}}" class="section soft-card theme-picker-card">
+    <view class="theme-picker-head">
+      <view class="theme-picker-title">外观皮肤</view>
+      <view class="theme-picker-current">{{themeName}}</view>
+    </view>
+    <view class="theme-swatch-row">
+      <view
+        wx:for="{{themeOptions}}"
+        wx:key="id"
+        class="theme-swatch-item {{themeId === item.id ? 'theme-swatch-item-active' : ''}}"
+        data-theme-id="{{item.id}}"
+        bindtap="onSelectTheme"
+      >
+        <view class="theme-swatch-dots">
+          <view class="theme-swatch-dot" style="background: {{item.swatch[0]}};"></view>
+          <view class="theme-swatch-dot" style="background: {{item.swatch[1]}};"></view>
+          <view class="theme-swatch-dot" style="background: {{item.swatch[2]}};"></view>
+        </view>
+        <view class="theme-swatch-name">{{item.name}}</view>
+      </view>
+    </view>
   </view>
 
   <button class="secondary-btn profile-action-btn" open-type="feedback">问题反馈</button>

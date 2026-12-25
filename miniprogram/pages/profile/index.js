@@ -7,6 +7,12 @@ const {
   wardrobeItems: seedWardrobeItems
 } = require("../../utils/data");
 const { shouldShowStep, advanceStep, skipOnboarding } = require("../../utils/onboarding");
+const {
+  ALLOW_RUNTIME_THEME_SWITCH,
+  listThemes,
+  setActiveThemeId,
+  applyThemeToPage
+} = require("../../utils/theme");
 
 
 const STYLE_SCENE_MAP = {
@@ -365,10 +371,17 @@ Page({
     onboardingText: "",
     preferenceSheetKey: "",
     preferenceSheetValue: "",
-    preferenceSheetOptions: []
+    preferenceSheetOptions: [],
+    themeId: "cream",
+    themeName: "法式奶油",
+    themeStyle: "",
+    isDarkTheme: false,
+    allowThemeSwitch: ALLOW_RUNTIME_THEME_SWITCH,
+    themeOptions: listThemes()
   },
 
   onShow() {
+    applyThemeToPage(this);
     this.syncPage();
     this.syncTabBar();
     this.syncOnboarding();
@@ -382,6 +395,17 @@ Page({
       .catch((error) => {
         console.warn("[profile] background refresh failed", serializeError(error));
       });
+  },
+
+  onSelectTheme(event) {
+    const nextId = event && event.currentTarget && event.currentTarget.dataset && event.currentTarget.dataset.themeId;
+    if (!nextId) return;
+    setActiveThemeId(nextId);
+    const applied = applyThemeToPage(this);
+    wx.showToast({
+      title: `已切换「${applied.name}」`,
+      icon: "none"
+    });
   },
 
   syncOnboarding() {
