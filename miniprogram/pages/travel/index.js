@@ -4,6 +4,7 @@ const { travelPlan, defaultState, defaultCloudImages } = require("../../utils/da
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { computeTripDays } = require("../../utils/travel-packer");
+const { getTodayString, addDays } = require("../../utils/date-helper");
 const {
   DEFAULT_REGION,
   formatDateLabel,
@@ -25,29 +26,6 @@ const OUTFIT_IMAGES = {
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
-}
-
-function padNumber(value) {
-  return value < 10 ? `0${value}` : `${value}`;
-}
-
-function getTodayString() {
-  const now = new Date();
-  return `${now.getFullYear()}-${padNumber(now.getMonth() + 1)}-${padNumber(now.getDate())}`;
-}
-
-function toDate(dateString) {
-  return new Date(`${dateString}T00:00:00`);
-}
-
-function formatDate(date) {
-  return `${date.getFullYear()}-${padNumber(date.getMonth() + 1)}-${padNumber(date.getDate())}`;
-}
-
-function addDays(dateString, days) {
-  const nextDate = toDate(dateString);
-  nextDate.setDate(nextDate.getDate() + days);
-  return formatDate(nextDate);
 }
 
 function getStatusBarHeight() {
