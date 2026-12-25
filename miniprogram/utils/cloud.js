@@ -1,5 +1,6 @@
 const { defaultState, travelPlan, normalizeDefaultImageRef } = require("./data");
 const { envId } = require("./env");
+const { formatUserMessage } = require("./error-catalog");
 
 const USER_STATE_COLLECTION = "user_states";
 const WARDROBE_ITEM_COLLECTION = "wardrobe_items";
@@ -2514,8 +2515,15 @@ async function fetchFollowedOutfits(options = {}) {
   });
 }
 
+function formatCloudError(error, fallback) {
+  if (!error) return formatUserMessage("", fallback);
+  const code = typeof error === "string" ? error : error.code || error.message || "";
+  return formatUserMessage(code, fallback || (error && error.message) || "");
+}
+
 module.exports = {
   init,
+  formatCloudError,
   login,
   fetchWeatherForecast,
   fetchAutoCurrentWeather,
