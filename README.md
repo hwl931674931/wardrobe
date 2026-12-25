@@ -17,6 +17,14 @@
 
 > 📜 **许可说明（AGPL-3.0 + 商业授权双许可）**：本项目以 [GNU AGPL-3.0](./LICENSE) 开源，可免费用于个人与商业场景；但若修改后通过小程序或网络对外提供服务，**必须以 AGPL-3.0 公开修改后的完整源码**。不希望公开源码的商业用户可购买[商业授权](./COMMERCIAL-LICENSE.md)。
 
+### 📱 在线体验（微信小程序：饭饭ootd）
+
+不想先折腾部署？使用微信扫描下方小程序码，即可直接体验线上版本「**饭饭ootd**」：
+
+<p align="left">
+  <img src="./docs/screenshots/miniprogram-qrcode.png" width="180" alt="饭饭ootd 微信小程序码" />
+</p>
+
 ### 📱 界面预览
 
 | 今日穿搭 | 我的衣橱 | 旅行规划 | 穿搭灵感 | 个人中心 |
@@ -174,6 +182,14 @@ npm run check:public # 公开仓库脱敏守卫检查（防密钥/AppID/云环�
 > No traditional backend servers to maintain—your garments, outfit history, and travel packing lists live entirely inside your own WeChat CloudBase environment. Combined with the companion **[wardrobe-api](https://github.com/hwl931674931/wardrobe-api)** service and AI models, you get automated transparent garment processing, weather-aware daily outfit matching, wardrobe diagnostics, and AI travel packing lists out of the box.
 
 > 📜 **License (AGPL-3.0 + Commercial dual license)**: This project is open source under the [GNU AGPL-3.0](./LICENSE) and free for personal and commercial use. If you modify it and offer it to users over a network (Mini Program, web, API), **you must publish your complete modified source code under AGPL-3.0**. A [commercial license](./COMMERCIAL-LICENSE.md) is available if you prefer not to.
+
+### 📱 Live Demo (WeChat Mini Program: 饭饭ootd)
+
+Scan the WeChat Mini Program code below to try the live demo (**饭饭ootd**) directly in WeChat:
+
+<p align="left">
+  <img src="./docs/screenshots/miniprogram-qrcode.png" width="180" alt="WeChat Mini Program QR Code (饭饭ootd)" />
+</p>
 
 ### 📱 Screenshots
 
