@@ -12,6 +12,7 @@
     "lint": "node tools/smoke-check.js",
     "check:public": "node tools/check-public-sanitization.js",
     "theme:list": "node tools/select-theme.js --list",
-    "theme:set": "node tools/select-theme.js"
+    "theme:set": "node tools/select-theme.js",
+    "doctor": "node tools/doctor.js"
   }
 }

@@ -24,6 +24,8 @@ jobs:
         run: npm run setup
       - name: Public sanitization check
         run: npm run check:public
+      - name: Repo doctor check
+        run: npm run doctor
       - name: Smoke check
         run: npm run lint
       - name: Regression tests
