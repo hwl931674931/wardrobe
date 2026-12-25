@@ -1,0 +1,15 @@
+// 部署期默认皮肤配置：修改 DEFAULT_THEME 即可切换整套小程序的默认视觉风格。
+// 可选值：
+//   "cream"    — 法式奶油（默认，温润米白 + 燕麦棕）
+//   "sage"     — 森系鼠尾草（清透灰绿 + 苔藓墨绿）
+//   "obsidian" — 极简暗夜（深炭黑 + 香槟金）
+//   "sakura"   — 柔雾樱花（浅粉白 + 干枯玫瑰）
+//   "denim"    — 海盐丹宁（冷调浅蓝灰 + 靛青牛仔）
+
+const DEFAULT_THEME = "cream";
+const ALLOW_RUNTIME_THEME_SWITCH = true;
+
+module.exports = {
+  DEFAULT_THEME,
+  ALLOW_RUNTIME_THEME_SWITCH
+};
