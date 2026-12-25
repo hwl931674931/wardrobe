@@ -1,0 +1,18 @@
+{
+  "version": "2.0",
+  "envId": "your-cloudbase-env-id",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    { "name": "authLogin", "timeout": 10, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "initCloudDb", "timeout": 20, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "weatherNow", "timeout": 15, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "reverseGeocode", "timeout": 15, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "transfer", "timeout": 20, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "aiGateway", "timeout": 60, "runtime": "Nodejs18.15", "memorySize": 512 },
+    { "name": "wardrobeMatting_Worker", "timeout": 60, "runtime": "Nodejs18.15", "memorySize": 512 },
+    { "name": "aiClothParse", "timeout": 30, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "aiMatchOutfit", "timeout": 45, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "aiTravelPackingList", "timeout": 35, "runtime": "Nodejs18.15", "memorySize": 256 },
+    { "name": "aiWeatherRecommendationCheck", "timeout": 35, "runtime": "Nodejs18.15", "memorySize": 256 }
+  ]
+}
