@@ -21,6 +21,7 @@ const { buildBudgetLedger } = require("../../utils/wardrobe-budget");
 const { buildWardrobeWrapped } = require("../../utils/wardrobe-wrapped");
 const { buildFitStylingGuide } = require("../../utils/fit-profile");
 const { analyzeStyleDna } = require("../../utils/style-dna");
+const { buildCpwLeaderboard } = require("../../utils/cpw-leaderboard");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -413,6 +414,7 @@ Page({
     budgetLedger: buildBudgetLedger([]),
     fitGuide: buildFitStylingGuide({}),
     styleDna: analyzeStyleDna([], []),
+    cpwBoard: buildCpwLeaderboard([]),
     showWrappedSheet: false,
     wrappedReport: buildWardrobeWrapped({})
   },
@@ -769,6 +771,7 @@ Page({
       userWardrobeItems,
       authState.isLoggedIn ? state.outfitRecords : []
     );
+    const cpwBoard = buildCpwLeaderboard(userWardrobeItems);
 
     this.setData({
       stats,
@@ -779,6 +782,7 @@ Page({
       budgetLedger,
       fitGuide,
       styleDna,
+      cpwBoard,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

@@ -79,6 +79,13 @@
       </view>
       <view class="profile-taste-copy">{{styleDna.summaryText}}</view>
     </view>
+    <view wx:if="{{cpwBoard && cpwBoard.ready}}" class="profile-budget-box profile-cpw-box">
+      <view class="profile-taste-head">
+        <text class="profile-taste-title">性价比回本榜</text>
+        <text class="profile-taste-level">{{cpwBoard.headlineLabel}}</text>
+      </view>
+      <view class="profile-taste-copy">{{cpwBoard.summaryText}}</view>
+    </view>
     <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
       <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
       <view class="profile-top-worn-list">

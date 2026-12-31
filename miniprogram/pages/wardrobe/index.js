@@ -43,6 +43,7 @@ const { findWardrobeIslands } = require("../../utils/outfit-islands");
 const { buildLaundryPlan } = require("../../utils/laundry-planner");
 const { buildDeclutterPlan } = require("../../utils/donation-advisor");
 const { buildOnePieceThreeWays } = require("../../utils/outfit-remix");
+const { auditSeasonalReadiness } = require("../../utils/capsule-weather-fit");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1411,6 +1412,7 @@ Page({
     laundryPlan: buildLaundryPlan([]),
     declutterPlan: buildDeclutterPlan([]),
     remixPlan: buildOnePieceThreeWays(null, []),
+    seasonalReadiness: auditSeasonalReadiness([]),
     showOrderImportSheet: false,
     orderImportText: "",
     orderImportDrafts: [],
@@ -1647,6 +1649,7 @@ Page({
     const laundryPlan = buildLaundryPlan(wardrobeItems);
     const declutterPlan = buildDeclutterPlan(wardrobeItems);
     const remixPlan = buildOnePieceThreeWays(null, wardrobeItems);
+    const seasonalReadiness = auditSeasonalReadiness(wardrobeItems);
 
     this.setData({
       initialLoading: false,
@@ -1668,6 +1671,7 @@ Page({
       laundryPlan,
       declutterPlan,
       remixPlan,
+      seasonalReadiness,
       spotlightTitle: spotlight.title,
       spotlightText: spotlight.text,
       spotlightImage: getRenderableImageSource(spotlightSource, previewUrlMap),
@@ -2693,6 +2697,7 @@ Page({
       laundryPlan: buildLaundryPlan(wardrobeItems),
       declutterPlan: buildDeclutterPlan(wardrobeItems),
       remixPlan: buildOnePieceThreeWays(null, wardrobeItems),
+      seasonalReadiness: auditSeasonalReadiness(wardrobeItems),
       showDiagnosisSheet: true
     });
   },

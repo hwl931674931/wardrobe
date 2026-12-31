@@ -482,6 +482,14 @@
         </view>
       </block>
 
+      <block wx:if="{{seasonalReadiness && seasonalReadiness.summaryText}}">
+        <view class="diagnosis-section-title">四季气候覆盖体检（{{seasonalReadiness.readinessScore}} 分）</view>
+        <view class="rotation-card seasonal-readiness-card">
+          <view class="rotation-summary">{{seasonalReadiness.summaryText}}</view>
+          <view wx:for="{{seasonalReadiness.gaps}}" wx:key="*this" class="rotation-tip">• {{item}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
