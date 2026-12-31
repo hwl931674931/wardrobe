@@ -5,6 +5,7 @@ const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require(".
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { buildTravelCapsule } = require("../../utils/travel-capsule");
 const { estimateLuggageWeight } = require("../../utils/packing-weight");
+const { analyzeTripWeatherDelta } = require("../../utils/weather-pack-delta");
 const { computeTripDays } = require("../../utils/travel-packer");
 const { getTodayString, addDays } = require("../../utils/date-helper");
 const {
@@ -916,11 +917,13 @@ Page({
         : userItems.slice(0, Math.min(8, userItems.length)),
       { limitKg: 10 }
     );
+    const weatherDelta = analyzeTripWeatherDelta(dayCards);
 
     this.setData({
       hasTrip: true,
       capsuleSummary,
       luggageWeight,
+      weatherDelta,
       travelPlans: sortedPlans,
       tripCards: buildTripCards(sortedPlans),
       tripId: baseTrip.id || "",

@@ -42,6 +42,7 @@ const { analyzeWardrobeColorMatrix } = require("../../utils/color-matrix");
 const { findWardrobeIslands } = require("../../utils/outfit-islands");
 const { buildLaundryPlan } = require("../../utils/laundry-planner");
 const { buildDeclutterPlan } = require("../../utils/donation-advisor");
+const { buildOnePieceThreeWays } = require("../../utils/outfit-remix");
 const {
   CATEGORY_KIND_MAP,
   AI_CATEGORY_MAP,
@@ -1409,6 +1410,7 @@ Page({
     islandReport: findWardrobeIslands([]),
     laundryPlan: buildLaundryPlan([]),
     declutterPlan: buildDeclutterPlan([]),
+    remixPlan: buildOnePieceThreeWays(null, []),
     showOrderImportSheet: false,
     orderImportText: "",
     orderImportDrafts: [],
@@ -1644,6 +1646,7 @@ Page({
     const islandReport = findWardrobeIslands(wardrobeItems);
     const laundryPlan = buildLaundryPlan(wardrobeItems);
     const declutterPlan = buildDeclutterPlan(wardrobeItems);
+    const remixPlan = buildOnePieceThreeWays(null, wardrobeItems);
 
     this.setData({
       initialLoading: false,
@@ -1664,6 +1667,7 @@ Page({
       islandReport,
       laundryPlan,
       declutterPlan,
+      remixPlan,
       spotlightTitle: spotlight.title,
       spotlightText: spotlight.text,
       spotlightImage: getRenderableImageSource(spotlightSource, previewUrlMap),
@@ -2688,6 +2692,7 @@ Page({
       islandReport: findWardrobeIslands(wardrobeItems),
       laundryPlan: buildLaundryPlan(wardrobeItems),
       declutterPlan: buildDeclutterPlan(wardrobeItems),
+      remixPlan: buildOnePieceThreeWays(null, wardrobeItems),
       showDiagnosisSheet: true
     });
   },

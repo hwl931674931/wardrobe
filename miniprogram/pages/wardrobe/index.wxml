@@ -474,6 +474,14 @@
         </view>
       </block>
 
+      <block wx:if="{{remixPlan && remixPlan.lookCount > 0}}">
+        <view class="diagnosis-section-title">一衣多穿灵感（{{remixPlan.lookCount}} 套）</view>
+        <view class="rotation-card remix-plan-card">
+          <view class="rotation-summary">{{remixPlan.summaryText}}</view>
+          <view wx:for="{{remixPlan.looks}}" wx:key="vibeKey" class="rotation-tip">• {{item.description}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>

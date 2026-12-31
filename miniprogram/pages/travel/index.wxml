@@ -185,6 +185,7 @@
       </view>
       <view class="travel-capsule-copy">{{capsuleSummary.summaryText}}</view>
       <view wx:if="{{luggageWeight && luggageWeight.summaryText}}" class="luggage-weight-strip">{{luggageWeight.summaryText}}</view>
+      <view wx:if="{{weatherDelta && weatherDelta.summaryText}}" class="trip-weather-delta-strip">{{weatherDelta.summaryText}}</view>
     </view>
 
     <view class="primary-btn" bindtap="onGenerate">一键生成打包清单</view>

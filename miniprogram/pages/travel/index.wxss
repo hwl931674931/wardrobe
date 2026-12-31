@@ -494,7 +494,8 @@
   line-height: 1.5;
 }
 
-.luggage-weight-strip {
+.luggage-weight-strip,
+.trip-weather-delta-strip {
   margin-top: 10rpx;
   padding: 10rpx 14rpx;
   border-radius: 12rpx;
