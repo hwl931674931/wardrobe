@@ -18,6 +18,13 @@ test("buildTripDateRange generates consecutive UTC dates across month rollovers"
   assert.deepEqual(buildTripDateRange("invalid", 3), []);
 });
 
+test("buildTripDateRange rejects impossible start dates but preserves leap days", () => {
+  for (const date of ["2025-02-29", "2026-04-31", "2026-00-01", "2026-13-01", "2026-01-00"]) {
+    assert.deepEqual(buildTripDateRange(date, 2), [], date);
+  }
+  assert.deepEqual(buildTripDateRange("2024-02-29", 2).map((day) => day.date), ["2024-02-29", "2024-03-01"]);
+});
+
 test("summarizePackingProgress and collectUniqueTripOutfitIds aggregate packing state", () => {
   const prog = summarizePackingProgress(
     [{ id: "p1", label: "护照" }, { id: "p2", label: "充电宝" }, { id: "p3", label: "折叠伞" }],

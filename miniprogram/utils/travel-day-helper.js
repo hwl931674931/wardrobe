@@ -8,7 +8,10 @@ function buildTripDateRange(startDateStr, dayCount) {
   const match = String(startDateStr || "").trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!match) return [];
 
-  const startMs = Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  // Reject calendar overflow instead of silently moving the trip to another month.
+  const start = new Date(`${match[0]}T00:00:00Z`);
+  const startMs = start.getTime();
+  if (!Number.isFinite(startMs) || start.toISOString().slice(0, 10) !== match[0]) return [];
   const result = [];
   for (let i = 0; i < days; i += 1) {
     const d = new Date(startMs + i * 24 * 60 * 60 * 1000);
