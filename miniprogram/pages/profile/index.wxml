@@ -72,6 +72,13 @@
       </view>
       <view class="profile-taste-copy">{{fitGuide.tips[0]}}</view>
     </view>
+    <view wx:if="{{styleDna && styleDna.ready}}" class="profile-budget-box profile-dna-box">
+      <view class="profile-taste-head">
+        <text class="profile-taste-title">个人风格 DNA</text>
+        <text class="profile-taste-level">{{styleDna.dnaLabel}}</text>
+      </view>
+      <view class="profile-taste-copy">{{styleDna.summaryText}}</view>
+    </view>
     <view wx:if="{{topWornItems.length}}" class="profile-top-worn">
       <view class="profile-top-worn-title">最常穿单品 TOP {{topWornItems.length}}</view>
       <view class="profile-top-worn-list">

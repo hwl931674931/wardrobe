@@ -20,6 +20,7 @@ const { summarizeTasteProfile } = require("../../utils/taste-profile");
 const { buildBudgetLedger } = require("../../utils/wardrobe-budget");
 const { buildWardrobeWrapped } = require("../../utils/wardrobe-wrapped");
 const { buildFitStylingGuide } = require("../../utils/fit-profile");
+const { analyzeStyleDna } = require("../../utils/style-dna");
 const { inspectLocalStorageUsage } = require("../../utils/store");
 const {
   ALLOW_RUNTIME_THEME_SWITCH,
@@ -411,6 +412,7 @@ Page({
     tasteSummary: summarizeTasteProfile(null),
     budgetLedger: buildBudgetLedger([]),
     fitGuide: buildFitStylingGuide({}),
+    styleDna: analyzeStyleDna([], []),
     showWrappedSheet: false,
     wrappedReport: buildWardrobeWrapped({})
   },
@@ -763,6 +765,10 @@ Page({
     const tasteSummary = summarizeTasteProfile(authState.isLoggedIn ? state.tasteProfile : null);
     const budgetLedger = buildBudgetLedger(userWardrobeItems);
     const fitGuide = buildFitStylingGuide(authState.isLoggedIn ? userProfile : {});
+    const styleDna = analyzeStyleDna(
+      userWardrobeItems,
+      authState.isLoggedIn ? state.outfitRecords : []
+    );
 
     this.setData({
       stats,
@@ -772,6 +778,7 @@ Page({
       tasteSummary,
       budgetLedger,
       fitGuide,
+      styleDna,
       preferences: buildPreferences(state),
       isLoggedIn: !!authState.isLoggedIn,
       avatarText: getAvatarText(profileName),

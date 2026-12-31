@@ -466,6 +466,14 @@
         </view>
       </block>
 
+      <block wx:if="{{declutterPlan && declutterPlan.candidateCount > 0}}">
+        <view class="diagnosis-section-title">断舍离流转分诊（{{declutterPlan.candidateCount}} 件）</view>
+        <view class="rotation-card declutter-plan-card">
+          <view class="rotation-summary">{{declutterPlan.summaryText}}</view>
+          <view wx:for="{{declutterPlan.topCandidates}}" wx:key="id" class="rotation-tip">• [{{item.label}}] {{item.title}}：{{item.reason}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>
