@@ -156,7 +156,10 @@ const tests = [
   "tools/localdebug/test-wave22-ui-wiring.js",
   "tools/localdebug/test-outfit-remix.js",
   "tools/localdebug/test-weather-pack-delta.js",
-  "tools/localdebug/test-wave23-ui-wiring.js"
+  "tools/localdebug/test-wave23-ui-wiring.js",
+  "tools/localdebug/test-cpw-leaderboard.js",
+  "tools/localdebug/test-capsule-weather-fit.js",
+  "tools/localdebug/test-wave24-ui-wiring.js"
 ];
 
 const failed = [];
