@@ -458,6 +458,14 @@
         </view>
       </block>
 
+      <block wx:if="{{laundryPlan && laundryPlan.totalNeedWash > 0}}">
+        <view class="diagnosis-section-title">智能洗衣分批建议（{{laundryPlan.batchCount}} 批）</view>
+        <view class="rotation-card laundry-plan-card">
+          <view class="rotation-summary">{{laundryPlan.summaryText}}</view>
+          <view wx:if="{{laundryPlan.warningText}}" class="rotation-tip">⚠ {{laundryPlan.warningText}}</view>
+        </view>
+      </block>
+
       <view wx:if="{{similarItemsHint}}" class="editor-similar-notice">
         {{similarItemsHint}}
       </view>

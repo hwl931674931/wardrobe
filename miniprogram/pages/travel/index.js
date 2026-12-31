@@ -4,6 +4,7 @@ const { travelPlan, defaultState, defaultCloudImages } = require("../../utils/da
 const { showNativeShareMenu, getShareAppMessage, getShareTimeline } = require("../../utils/share");
 const { resolveDisplaySubCategory } = require("../../utils/item-display");
 const { buildTravelCapsule } = require("../../utils/travel-capsule");
+const { estimateLuggageWeight } = require("../../utils/packing-weight");
 const { computeTripDays } = require("../../utils/travel-packer");
 const { getTodayString, addDays } = require("../../utils/date-helper");
 const {
@@ -909,10 +910,17 @@ Page({
     const capsuleSummary = buildTravelCapsule(userItems, {
       days: Math.max(1, dayCards.length || 3)
     });
+    const luggageWeight = estimateLuggageWeight(
+      capsuleSummary && Array.isArray(capsuleSummary.selectedItems) && capsuleSummary.selectedItems.length
+        ? capsuleSummary.selectedItems
+        : userItems.slice(0, Math.min(8, userItems.length)),
+      { limitKg: 10 }
+    );
 
     this.setData({
       hasTrip: true,
       capsuleSummary,
+      luggageWeight,
       travelPlans: sortedPlans,
       tripCards: buildTripCards(sortedPlans),
       tripId: baseTrip.id || "",

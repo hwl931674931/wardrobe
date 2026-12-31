@@ -493,3 +493,13 @@
   font-size: 22rpx;
   line-height: 1.5;
 }
+
+.luggage-weight-strip {
+  margin-top: 10rpx;
+  padding: 10rpx 14rpx;
+  border-radius: 12rpx;
+  background: var(--bg-card-soft, #f4ece6);
+  color: var(--text-secondary, #8d817b);
+  font-size: 21rpx;
+  line-height: 1.45;
+}

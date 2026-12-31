@@ -184,6 +184,7 @@
         <text wx:if="{{capsuleSummary.savingsPct > 0}}" class="travel-capsule-pill">省空间 {{capsuleSummary.savingsPct}}%</text>
       </view>
       <view class="travel-capsule-copy">{{capsuleSummary.summaryText}}</view>
+      <view wx:if="{{luggageWeight && luggageWeight.summaryText}}" class="luggage-weight-strip">{{luggageWeight.summaryText}}</view>
     </view>
 
     <view class="primary-btn" bindtap="onGenerate">一键生成打包清单</view>
